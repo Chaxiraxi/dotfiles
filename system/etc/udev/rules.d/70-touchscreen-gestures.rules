@@ -1,0 +1,2 @@
+# Accès à l'écran tactile pour l'utilisateur de la session active (lisgd)
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{name}=="Wacom HID 53B7 Finger", TAG+="uaccess"

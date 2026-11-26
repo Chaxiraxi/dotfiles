@@ -1,0 +1,153 @@
+/* SwayNC — Catppuccin Mocha · Liquid Glass */
+
+@import url("file:///etc/xdg/swaync/style.css");
+
+:root {
+  --cc-bg: rgba(30, 30, 46, 0.74);
+  --noti-border-color: rgba(255, 255, 255, 0.10);
+  --noti-bg: 30, 30, 46;
+  --noti-bg-alpha: 0.72;
+  --noti-bg-darker: rgba(24, 24, 37, 0.7);
+  --noti-bg-hover: rgba(69, 71, 90, 0.55);
+  --noti-bg-focus: rgba(203, 166, 247, 0.12);
+  --noti-bg-alt: rgba(49, 50, 68, 0.5);
+  --noti-close-bg: rgba(255, 255, 255, 0.08);
+  --noti-close-bg-hover: rgba(243, 139, 168, 0.6);
+  --text-color: #cdd6f4;
+  --text-color-disabled: #6c7086;
+  --bg-selected: #cba6f7;
+  --border-radius: 16px;
+  --notification-shadow: none;
+  --font-size-body: 13px;
+  --font-size-summary: 14px;
+}
+
+* {
+  font-family: "Adwaita Sans", "JetBrainsMono Nerd Font", sans-serif;
+}
+
+.control-center {
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-top-color: rgba(255, 255, 255, 0.22);
+  border-radius: 20px;
+  padding: 6px;
+}
+
+.notification-row .notification-background .notification {
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  border-top-color: rgba(255, 255, 255, 0.20);
+}
+
+.notification-row,
+.notification-row:focus,
+.notification-row:hover,
+.notification-group,
+.notification-group:focus,
+.notification-group:hover,
+.control-center-list row,
+.control-center-list row:focus,
+.control-center-list row:hover,
+.control-center-list row:selected {
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+}
+
+.notification-row:focus .notification-background .notification {
+  border-color: rgba(203, 166, 247, 0.55);
+}
+
+.notification-row .notification-background .notification.critical {
+  border-color: rgba(243, 139, 168, 0.7);
+}
+
+.widget-title > label {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.widget-title > button,
+.widget-inhibitors > button {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #cdd6f4;
+  padding: 4px 12px;
+}
+
+.widget-title > button:hover {
+  background: rgba(243, 139, 168, 0.35);
+}
+
+.widget-dnd switch {
+  background: rgba(69, 71, 90, 0.7);
+  border-radius: 999px;
+}
+
+.widget-dnd switch:checked {
+  background: #cba6f7;
+}
+
+.widget-dnd switch slider {
+  background: #cdd6f4;
+  border-radius: 999px;
+}
+
+/* Réglages rapides façon GNOME */
+.widget-buttons-grid {
+  padding: 4px;
+}
+
+.widget-buttons-grid flowboxchild > button {
+  background: rgba(69, 71, 90, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  color: #cdd6f4;
+  padding: 10px 6px;
+  margin: 3px;
+}
+
+.widget-buttons-grid flowboxchild > button:hover {
+  background: rgba(88, 91, 112, 0.65);
+}
+
+.widget-buttons-grid flowboxchild > button.toggle:checked {
+  background: #cba6f7;
+  color: #11111b;
+}
+
+.widget-volume,
+.widget-backlight {
+  background: rgba(49, 50, 68, 0.35);
+  margin: 4px 8px;
+  padding: 6px 12px;
+}
+
+.widget-volume > box > label,
+.widget-backlight > label {
+  font-size: 1.2rem;
+  color: #cba6f7;
+  margin-right: 6px;
+}
+
+scale trough {
+  background: rgba(69, 71, 90, 0.8);
+  border-radius: 999px;
+  min-height: 6px;
+}
+
+scale highlight {
+  background: #cba6f7;
+  border-radius: 999px;
+}
+
+scale slider {
+  background: #cdd6f4;
+  border-radius: 999px;
+  min-width: 14px;
+  min-height: 14px;
+}
+
+.widget-mpris .widget-mpris-player {
+  border-radius: 16px;
+}

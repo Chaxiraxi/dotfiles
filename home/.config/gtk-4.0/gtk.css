@@ -1,0 +1,3 @@
+/* Thème Catppuccin Mocha Mauve + correctifs d'applications */
+@import url("file:///usr/share/themes/catppuccin-mocha-mauve-standard+default/gtk-4.0/gtk.css");
+@import url("app-fixes.css");

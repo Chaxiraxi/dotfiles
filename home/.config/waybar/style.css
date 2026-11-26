@@ -1,0 +1,258 @@
+/* Waybar — Catppuccin Mocha · Liquid Glass */
+
+@define-color base     #1e1e2e;
+@define-color mantle   #181825;
+@define-color crust    #11111b;
+@define-color text     #cdd6f4;
+@define-color subtext0 #a6adc8;
+@define-color overlay0 #6c7086;
+@define-color surface0 #313244;
+@define-color surface1 #45475a;
+@define-color mauve    #cba6f7;
+@define-color lavender #b4befe;
+@define-color blue     #89b4fa;
+@define-color sapphire #74c7ec;
+@define-color teal     #94e2d5;
+@define-color green    #a6e3a1;
+@define-color yellow   #f9e2af;
+@define-color peach    #fab387;
+@define-color red      #f38ba8;
+@define-color pink     #f5c2e7;
+
+* {
+    font-family: "Adwaita Sans", "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    font-weight: 500;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: @text;
+}
+
+tooltip {
+    background: alpha(@base, 0.92);
+    border: 1px solid alpha(@mauve, 0.35);
+    border-radius: 12px;
+}
+
+tooltip label {
+    color: @text;
+}
+
+/* ── « Îlots » en verre dépoli ─────────────────────────────── */
+.modules-left,
+.modules-center,
+.modules-right {
+    /* Verre dépoli : teinte Mocha + voile laiteux */
+    background-color: alpha(@base, 0.62);
+    background-image: linear-gradient(to bottom, alpha(white, 0.07), alpha(white, 0.02));
+    border: 1px solid alpha(white, 0.10);
+    border-top-color: alpha(white, 0.20);
+    border-radius: 18px;
+    padding: 0 6px;
+}
+
+#custom-launcher,
+#workspaces,
+#scratchpad,
+#mode,
+#window,
+#clock,
+#tray,
+#custom-rotation,
+#idle_inhibitor,
+#power-profiles-daemon,
+#backlight,
+#wireplumber,
+#network,
+#bluetooth,
+#battery,
+#custom-notification,
+#custom-power {
+    padding: 0 9px;
+    margin: 4px 1px;
+    border-radius: 12px;
+    background: transparent;
+    color: @text;
+    transition: background 150ms ease;
+}
+
+#custom-launcher:hover,
+#scratchpad:hover,
+#clock:hover,
+#custom-rotation:hover,
+#idle_inhibitor:hover,
+#power-profiles-daemon:hover,
+#backlight:hover,
+#wireplumber:hover,
+#network:hover,
+#bluetooth:hover,
+#battery:hover,
+#custom-notification:hover,
+#custom-power:hover {
+    background: alpha(white, 0.08);
+}
+
+#custom-launcher {
+    color: @mauve;
+    font-size: 16px;
+    padding: 0 12px 0 10px;
+}
+
+/* ── Espaces de travail ─────────────────────────────────────── */
+#workspaces {
+    padding: 0 2px;
+}
+
+/* Changement d'espace animé (200 ms, comme SwayFX) : la pastille active
+   s'élargit et se colore, l'ancienne se rétracte et s'efface. */
+#workspaces button {
+    padding: 0 8px;
+    margin: 3px 1px;
+    min-width: 12px;
+    color: @subtext0;
+    background-color: alpha(@mauve, 0);
+    background-image: none;
+    border-radius: 10px;
+    transition:
+        min-width 200ms cubic-bezier(0.25, 1, 0.5, 1),
+        padding 200ms cubic-bezier(0.25, 1, 0.5, 1),
+        background-color 200ms ease-out,
+        color 200ms ease-out,
+        box-shadow 200ms ease-out;
+}
+
+#workspaces button:hover {
+    background-color: alpha(white, 0.08);
+    color: @text;
+    box-shadow: none;
+}
+
+#workspaces button.focused {
+    min-width: 24px;
+    padding: 0 10px;
+    color: @crust;
+    background-color: alpha(@mauve, 0.85);
+    box-shadow: 0 0 8px alpha(@mauve, 0.35);
+    font-weight: 700;
+    animation: ws-pop 200ms cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+#workspaces button.urgent {
+    color: @crust;
+    background-color: alpha(@red, 0.85);
+}
+
+@keyframes ws-pop {
+    from { background-color: alpha(@mauve, 0.35); }
+    to   { background-color: alpha(@mauve, 0.85); }
+}
+
+#mode {
+    color: @crust;
+    background: @mauve;
+}
+
+#window {
+    color: @subtext0;
+}
+
+window#waybar.empty #window {
+    background: transparent;
+}
+
+/* ── Centre ─────────────────────────────────────────────────── */
+#clock {
+    font-weight: 600;
+    padding: 0 14px;
+}
+
+/* ── Droite ─────────────────────────────────────────────────── */
+
+/* Lecture en cours */
+#custom-media-prev,
+#custom-media-toggle,
+#custom-media-next {
+    padding: 0 7px;
+    margin: 4px 0;
+    border-radius: 10px;
+    color: @subtext0;
+}
+
+#custom-media-prev:hover,
+#custom-media-toggle:hover,
+#custom-media-next:hover {
+    background: alpha(white, 0.08);
+    color: @text;
+}
+
+#custom-media-toggle {
+    color: @mauve;
+}
+
+#mpris {
+    padding: 0 10px 0 6px;
+    margin: 4px 6px 4px 1px;
+    border-radius: 12px;
+    color: @text;
+}
+
+#mpris.spotify {
+    color: @green;
+}
+
+#mpris.paused {
+    color: @overlay0;
+    font-style: italic;
+}
+#tray > .needs-attention {
+    background: alpha(@red, 0.3);
+}
+
+#custom-rotation.hidden {
+    padding: 0;
+    margin: 0;
+}
+
+#custom-rotation.locked,
+#idle_inhibitor.activated {
+    color: @peach;
+}
+
+#power-profiles-daemon.performance { color: @red; }
+#power-profiles-daemon.balanced    { color: @blue; }
+#power-profiles-daemon.power-saver { color: @green; }
+
+#wireplumber.muted,
+#network.disconnected,
+#bluetooth.off,
+#bluetooth.disabled {
+    color: @overlay0;
+}
+
+#bluetooth.connected { color: @blue; }
+
+#battery.charging,
+#battery.plugged { color: @green; }
+
+#battery.warning:not(.charging) { color: @yellow; }
+
+#battery.critical:not(.charging) {
+    color: @red;
+    animation: blink 1s steps(12) infinite alternate;
+}
+
+@keyframes blink {
+    to { background: alpha(@red, 0.25); }
+}
+
+#custom-notification { color: @lavender; }
+
+#custom-power {
+    color: @red;
+    padding: 0 12px 0 10px;
+}

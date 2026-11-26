@@ -1,0 +1,33 @@
+name = "power"
+name_pretty = "Alimentation"
+icon = "system-shutdown-symbolic"
+
+[[entries]]
+text = "Verrouiller"
+keywords = ["lock", "verrouiller"]
+icon = "system-lock-screen-symbolic"
+actions = { "lock" = "loginctl lock-session" }
+
+[[entries]]
+text = "Mettre en veille"
+keywords = ["suspend", "veille", "sleep"]
+icon = "media-playback-pause-symbolic"
+actions = { "suspend" = "systemctl suspend" }
+
+[[entries]]
+text = "Se déconnecter"
+keywords = ["logout", "exit", "quitter", "déconnecter"]
+icon = "system-log-out-symbolic"
+actions = { "logout" = "swaymsg exit" }
+
+[[entries]]
+text = "Redémarrer"
+keywords = ["reboot", "restart", "redémarrer"]
+icon = "system-reboot-symbolic"
+actions = { "reboot" = "systemctl reboot" }
+
+[[entries]]
+text = "Éteindre"
+keywords = ["shutdown", "poweroff", "éteindre"]
+icon = "system-shutdown-symbolic"
+actions = { "poweroff" = "systemctl poweroff" }

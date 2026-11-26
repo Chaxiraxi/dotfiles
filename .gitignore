@@ -1,0 +1,5 @@
+# Sauvegardes et fichiers temporaires
+*.bak
+*.orig
+*.swp
+*~

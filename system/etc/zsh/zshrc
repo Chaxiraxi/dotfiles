@@ -1,0 +1,245 @@
+# ╭──────────────────────────────────────────────────────────────╮
+# │  /etc/zsh/zshrc — config zsh commune (utilisateurs + root)   │
+# │  Les réglages perso vont dans ~/.zshrc                       │
+# ╰──────────────────────────────────────────────────────────────╯
+
+typeset -U path PATH   # dédoublonne le PATH
+[[ -d ~/.cache ]] || mkdir -p ~/.cache
+
+# ── Historique ──────────────────────────────────────────────────
+HISTFILE=~/.zsh_history
+HISTSIZE=50000
+SAVEHIST=50000
+setopt EXTENDED_HISTORY HIST_IGNORE_ALL_DUPS HIST_IGNORE_SPACE HIST_REDUCE_BLANKS SHARE_HISTORY INC_APPEND_HISTORY
+
+# ── Options générales ───────────────────────────────────────────
+setopt AUTO_CD AUTO_PUSHD PUSHD_IGNORE_DUPS INTERACTIVE_COMMENTS PROMPT_SUBST NO_BEEP EXTENDED_GLOB
+export EDITOR="${EDITOR:-nvim}"
+
+# ── Complétion ──────────────────────────────────────────────────
+fpath=(/usr/share/zsh/site-functions $fpath)
+autoload -Uz compinit && compinit -d ~/.cache/zcompdump
+zmodload zsh/complist
+zstyle ':completion:*' menu select                                  # menu navigable
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|=*' 'l:|=* r:|=*'  # insensible à la casse + fuzzy
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+zstyle ':completion:*' group-name ''
+zstyle ':completion:*:descriptions' format $'%F{magenta} %d%f'
+zstyle ':completion:*:warnings' format '%F{red}Aucune correspondance%f'
+zstyle ':completion:*' use-cache on
+zstyle ':completion:*' cache-path ~/.cache/zsh
+zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#)*=0=01;31'
+
+# ── Raccourcis clavier ──────────────────────────────────────────
+bindkey -e
+autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
+zle -N up-line-or-beginning-search
+zle -N down-line-or-beginning-search
+bindkey '^[[A' up-line-or-beginning-search     # ↑ : historique filtré par préfixe
+bindkey '^[OA' up-line-or-beginning-search
+bindkey '^[[B' down-line-or-beginning-search   # ↓
+bindkey '^[OB' down-line-or-beginning-search
+bindkey '^[[H' beginning-of-line               # Home
+bindkey '^[[F' end-of-line                     # End
+bindkey '^[[3~' delete-char                    # Suppr
+bindkey '^[[1;5C' forward-word                 # Ctrl+→
+bindkey '^[[1;5D' backward-word                # Ctrl+←
+bindkey '^H' backward-kill-word                # Ctrl+Backspace
+bindkey -M menuselect '^[[Z' reverse-menu-complete  # Shift+Tab dans le menu
+
+# ── Alias & fonctions ───────────────────────────────────────────
+# ls → eza (icônes, colonne git, dossiers en premier) ; GNU ls reste dispo via \ls
+if (( $+commands[eza] )); then
+  _EZA_OPTS=(--icons --git --group-directories-first)
+  alias ls="eza ${_EZA_OPTS[*]}"
+  alias ll='ls -la'                  # liste détaillée + fichiers cachés
+  alias la='ls -a'                   # grille + fichiers cachés
+  alias lt='ls -l --sort=modified'   # ≈ ls -ltr : le plus récent en bas
+  alias lS='ls -l --sort=size'       # ≈ ls -lSr : le plus gros en bas
+  alias lT='ls --tree --level=2'     # arbre sur 2 niveaux
+else
+  alias ls='ls --color=auto --group-directories-first'
+  alias ll='ls -lah'
+  alias la='ls -A'
+fi
+alias grep='grep --color=auto'
+alias ip='ip -color=auto'
+alias diff='diff --color=auto'
+alias ..='cd ..'
+alias ...='cd ../..'
+alias gs='git status -sb'
+alias gl='git log --oneline --graph --decorate -20'
+
+# ls automatique après chaque changement de dossier (cd, pushd, popd, auto_cd)
+_auto_ls() {
+  [[ -o interactive ]] || return
+  if (( $+commands[eza] )); then eza "${_EZA_OPTS[@]}"
+  else command ls --color=auto --group-directories-first; fi
+}
+
+autoload -Uz add-zsh-hook
+add-zsh-hook chpwd _auto_ls
+
+# fastfetch automatique après chaque clear (commande `clear` et Ctrl+L)
+clear() {
+  command clear "$@"
+  [[ -o interactive ]] && (( $+commands[fastfetch] )) && fastfetch
+}
+_clear_fastfetch_widget() {
+  zle -I
+  clear
+}
+zle -N _clear_fastfetch_widget
+bindkey '^L' _clear_fastfetch_widget
+
+
+# ╭──────────────────────────────────────────────────────────────╮
+# │                          PROMPT                              │
+# ╰──────────────────────────────────────────────────────────────╯
+zmodload zsh/datetime
+
+# Icônes Nerd Font
+typeset -gA ICON=(
+  os      $''   # Arch
+  home    $''
+  folder  $''
+  lock    $''
+  branch  $''
+  staged  $''   # +
+  dirty   $''   # ●
+  untrack $''   # ?
+  conflict $''  # ⚠
+  ahead   $''   # ↑
+  behind  $''   # ↓
+  stash   $''
+  ok      $''
+  err     $''
+  clock   $''
+  ssh     $'\U000F08C0'
+  root    $''
+  venv    $''
+)
+
+# Infos git (branche + état), via une seule commande git status
+_prompt_git() {
+  local line branch="" oid="" ahead=0 behind=0 staged=0 dirty=0 untracked=0 conflicts=0
+  local out
+  out=$(git status --porcelain=v2 --branch 2>/dev/null) || return
+  for line in "${(@f)out}"; do
+    case $line in
+      '# branch.head '*) branch=${line#\# branch.head } ;;
+      '# branch.oid '*)  oid=${line#\# branch.oid } ;;
+      '# branch.ab '*)   local ab=(${=line#\# branch.ab }); ahead=${ab[1]#+}; behind=${ab[2]#-} ;;
+      [12]' '*)          [[ ${line[3]} != . ]] && (( staged++ )); [[ ${line[4]} != . ]] && (( dirty++ )) ;;
+      'u '*)             (( conflicts++ )) ;;
+      '? '*)             (( untracked++ )) ;;
+    esac
+  done
+  [[ $branch == '(detached)' ]] && branch="@${oid[1,7]}"
+  branch=${branch//\%/%%}
+
+  local s="%F{8}on%f "
+  if (( staged + dirty + untracked + conflicts )); then
+    s+="%F{yellow}${ICON[branch]} ${branch}%f"
+  else
+    s+="%F{green}${ICON[branch]} ${branch}%f"
+  fi
+  (( conflicts )) && s+=" %F{red}${ICON[conflict]} ${conflicts}%f"
+  (( staged ))    && s+=" %F{green}${ICON[staged]} ${staged}%f"
+  (( dirty ))     && s+=" %F{yellow}${ICON[dirty]} ${dirty}%f"
+  (( untracked )) && s+=" %F{blue}${ICON[untrack]} ${untracked}%f"
+  (( ahead ))     && s+=" %F{cyan}${ICON[ahead]}${ahead}%f"
+  (( behind ))    && s+=" %F{magenta}${ICON[behind]}${behind}%f"
+  local stash; stash=$(git rev-parse --verify --quiet refs/stash >/dev/null && git stash list 2>/dev/null | wc -l)
+  [[ -n $stash && $stash -gt 0 ]] && s+=" %F{8}${ICON[stash]} ${stash}%f"
+  print -rn -- " $s"
+}
+
+_prompt_preexec() { _cmd_start=$EPOCHREALTIME }
+
+_prompt_precmd() {
+  local exit_code=$?
+
+  # Durée de la dernière commande (affichée si > 2s)
+  local duration=""
+  if [[ -n $_cmd_start ]]; then
+    local -i elapsed=$(( EPOCHREALTIME - _cmd_start ))
+    if (( elapsed >= 2 )); then
+      local h=$(( elapsed / 3600 )) m=$(( elapsed % 3600 / 60 )) sec=$(( elapsed % 60 ))
+      duration="%F{yellow}${ICON[clock]} "
+      (( h )) && duration+="${h}h "
+      (( h || m )) && duration+="${m}m "
+      duration+="${sec}s%f"
+    fi
+  fi
+
+  # Statut de la dernière commande
+  local status_seg=""
+  if [[ -n $_cmd_start ]]; then
+    if (( exit_code == 0 )); then
+      status_seg="%F{green}${ICON[ok]}%f"
+    else
+      local sig=""
+      (( exit_code > 128 && exit_code < 160 )) && sig=" SIG$(kill -l $exit_code 2>/dev/null)"
+      status_seg="%F{red}${ICON[err]} ${exit_code}${sig}%f"
+    fi
+  fi
+  unset _cmd_start
+
+  # Icône du dossier
+  local dir_icon=${ICON[folder]}
+  [[ $PWD == $HOME ]] && dir_icon=${ICON[home]}
+  [[ ! -w $PWD ]] && dir_icon=${ICON[lock]}
+
+  # Segments optionnels
+  local ctx=""
+  [[ -n $SSH_CONNECTION ]] && ctx+="%F{magenta}${ICON[ssh]} %n@%m%f "
+  [[ -n $VIRTUAL_ENV ]]    && ctx+="%F{yellow}${ICON[venv]} ${VIRTUAL_ENV:t}%f "
+
+  local git_seg="$(_prompt_git)"
+
+  # Style selon l'utilisateur : root = rouge + badge + '#', sinon cyan/bleu + '❯'
+  local os_color=cyan dir_color=blue ok_color=magenta char='❯' badge=""
+  if (( EUID == 0 )); then
+    os_color=red dir_color=red ok_color=yellow char='#'
+    badge="%K{red}%F{black}%B ${ICON[root]} ROOT %b%f%k "
+  fi
+
+  PROMPT=$'\n'"${badge}%F{$os_color}${ICON[os]}%f  ${ctx}%B%F{$dir_color}${dir_icon} %~%f%b${git_seg}"$'\n'"%(?.%F{$ok_color}.%F{red})${char}%f "
+  RPROMPT="${status_seg}${duration:+ $duration}"
+
+  # Titre de la fenêtre du terminal
+  print -Pn "\e]0;%~\a"
+}
+
+add-zsh-hook preexec _prompt_preexec
+add-zsh-hook precmd  _prompt_precmd
+PROMPT2='%F{8}…%f '
+
+# ── Plugins (syntax-highlighting doit être chargé en DERNIER) ──
+# Suggestions prédictives (texte grisé) : → ou End pour accepter, Ctrl+→ mot par mot
+source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
+ZSH_AUTOSUGGEST_BUFFER_MAX_SIZE=50
+bindkey '^ ' autosuggest-accept        # Ctrl+Espace accepte la suggestion
+
+# Coloration syntaxique en temps réel (commande valide = vert, inconnue = rouge)
+source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets)
+typeset -gA ZSH_HIGHLIGHT_STYLES
+ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=red,bold'
+ZSH_HIGHLIGHT_STYLES[command]='fg=green,bold'
+ZSH_HIGHLIGHT_STYLES[builtin]='fg=green,bold'
+ZSH_HIGHLIGHT_STYLES[alias]='fg=cyan,bold'
+ZSH_HIGHLIGHT_STYLES[function]='fg=cyan,bold'
+ZSH_HIGHLIGHT_STYLES[precommand]='fg=green,underline'
+ZSH_HIGHLIGHT_STYLES[path]='fg=blue,underline'
+ZSH_HIGHLIGHT_STYLES[single-quoted-argument]='fg=yellow'
+ZSH_HIGHLIGHT_STYLES[double-quoted-argument]='fg=yellow'
+ZSH_HIGHLIGHT_STYLES[comment]='fg=8,italic'
+
+# ── Fastfetch à l'ouverture d'un terminal interactif ──
+if [[ -o interactive ]] && command -v fastfetch >/dev/null; then
+  fastfetch
+fi

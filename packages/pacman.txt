@@ -1,0 +1,66 @@
+# Paquets des dépôts officiels (pacman). Une entrée par ligne, # = commentaire.
+
+# ── Compositeur et session ──────────────────────────────────────────
+scenefx
+wlroots0.20
+xorg-xwayland
+xdg-desktop-portal-wlr
+xdg-desktop-portal-gtk
+polkit
+polkit-gnome
+gnome-keyring
+
+# ── Interface (barre, notifications, OSD, dock, fond d'écran…) ──────
+waybar
+swaync
+swayosd
+swayidle
+kanshi
+nwg-dock
+squeekboard
+awww
+swaybg
+
+# ── Utilitaires ─────────────────────────────────────────────────────
+grim
+slurp
+satty
+wl-clipboard
+brightnessctl
+playerctl
+jq
+libnotify
+xdg-user-dirs
+iio-sensor-proxy
+keyd
+pavucontrol
+networkmanager
+network-manager-applet
+bluez
+bluez-utils
+blueman
+stow
+git
+
+# ── Terminal, thèmes et polices ─────────────────────────────────────
+kitty
+papirus-icon-theme
+ttf-jetbrains-mono-nerd
+adwaita-fonts
+
+# ── Applications GNOME (applications par défaut) ────────────────────
+nautilus
+papers
+loupe
+showtime
+decibels
+gnome-text-editor
+gnome-calendar
+
+# ── Zsh (/etc/zsh/zshrc) ────────────────────────────────────────────
+zsh
+zsh-autosuggestions
+zsh-syntax-highlighting
+eza
+fastfetch
+neovim

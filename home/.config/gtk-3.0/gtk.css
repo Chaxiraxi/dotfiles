@@ -1,0 +1,79 @@
+/* ── Clavier virtuel squeekboard : Catppuccin Mocha · Liquid Glass ── */
+/* (ces sélecteurs ne s'appliquent qu'à squeekboard)                   */
+
+sq_view {
+    background-color: rgba(30, 30, 46, 0.62);
+    color: #cdd6f4;
+    font-family: "Adwaita Sans", sans-serif;
+    border-top: 1px solid rgba(255, 255, 255, 0.10);
+    padding: 4px;
+}
+
+sq_view sq_button {
+    color: #cdd6f4;
+    background: rgba(69, 71, 90, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    margin: 3px;
+    box-shadow: inset 0 1px rgba(255, 255, 255, 0.08);
+}
+
+sq_button:active {
+    background: rgba(203, 166, 247, 0.45);
+    color: #11111b;
+}
+
+sq_button.altline,
+sq_button.special,
+sq_button.special-2,
+sq_button.special-3,
+sq_button.wide,
+sq_button.change-view,
+sq_button.change-view-2,
+sq_button.change-view-3,
+sq_button.subtle-highlight,
+sq_button.subtle-highlight-2,
+sq_button.emoji-group,
+sq_button.character-group {
+    background: rgba(49, 50, 68, 0.70);
+    color: #bac2de;
+    border-bottom: none;
+}
+
+sq_button.altline:active,
+sq_button.special:active,
+sq_button.special-2:active,
+sq_button.special-3:active,
+sq_button.wide:active,
+sq_button.change-view:active,
+sq_button.change-view-2:active,
+sq_button.change-view-3:active {
+    background: rgba(203, 166, 247, 0.35);
+}
+
+sq_button.placeholder,
+sq_button.placeholder-2 {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+sq_button.latched {
+    background: #cba6f7;
+    color: #11111b;
+}
+
+sq_button.locked {
+    background: #b4befe;
+    color: #11111b;
+}
+
+#Return {
+    background: #cba6f7;
+    color: #11111b;
+}
+
+#Return:active {
+    background: #b4befe;
+    color: #11111b;
+}

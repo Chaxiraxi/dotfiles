@@ -1,0 +1,11 @@
+# ──────────────────────────────────────────────────────────────────────
+#  SwayFX — Catppuccin Mocha (Mauve) · Frosted Glass
+#  Lenovo Yoga 83DJ (2-en-1, tactile + stylet Wacom)
+#
+#  La configuration est découpée dans config.d/ (chargés par ordre alpha).
+# ──────────────────────────────────────────────────────────────────────
+
+include ~/.config/sway/config.d/*.conf
+
+# Fournit XDG_CURRENT_DESKTOP / WAYLAND_DISPLAY à systemd et D-Bus (portails…)
+include /etc/sway/config.d/*

@@ -1,0 +1,32 @@
+# Profils d'écrans (repris de ~/.config/monitors.xml de GNOME)
+
+output eDP-1 mode 2880x1800@120Hz scale 1.666667
+
+# Portable seul
+profile portable {
+    output eDP-1 enable position 0,0
+}
+
+# TV LG 4K seule (écran interne éteint)
+profile tv-lg {
+    output eDP-1 disable
+    output "* LG TV SSCR2 *" enable mode 3840x2160@60Hz scale 1.5 position 0,0
+}
+
+# Écran portable Lenovo L15 en portrait, à gauche
+profile lenovo-l15 {
+    output "* L15 U133T978" enable mode 1920x1080@60Hz scale 1 transform 270 position 0,0
+    output eDP-1 enable position 1080,840
+}
+
+# Projecteur NEC (GNOME le mettait en miroir ; ici à droite de l'écran interne)
+profile projecteur-nec {
+    output eDP-1 enable position 0,0
+    output "* NP-P502HL *" enable mode 1920x1080@60Hz scale 1 position 1728,0
+}
+
+# Tout autre écran externe : à droite de l'écran interne
+profile externe {
+    output eDP-1 enable position 0,0
+    output * enable position 1728,0
+}

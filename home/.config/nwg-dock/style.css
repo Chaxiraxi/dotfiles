@@ -1,0 +1,37 @@
+/* nwg-dock (mode tablette) — Catppuccin Mocha · Liquid Glass */
+
+window {
+    background: rgba(30, 30, 46, 0.50);
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-top-color: rgba(255, 255, 255, 0.22);
+}
+
+#box {
+    padding: 8px 10px;
+}
+
+button,
+image {
+    background: none;
+    border-style: none;
+    box-shadow: none;
+    color: #cdd6f4;
+}
+
+button {
+    padding: 6px;
+    margin: 0 4px;
+    border-radius: 14px;
+    font-size: 11px;
+    color: #cba6f7;
+}
+
+button:hover,
+button:active {
+    background-color: rgba(255, 255, 255, 0.10);
+}
+
+button:focus {
+    box-shadow: none;
+}

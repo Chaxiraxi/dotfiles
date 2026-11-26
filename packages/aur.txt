@@ -1,0 +1,27 @@
+# Paquets AUR (installés avec yay). Une entrée par ligne, # = commentaire.
+
+# ── Compositeur (remplace « sway ») ─────────────────────────────────
+swayfx
+
+# ── Verrouillage, gestes tactiles ───────────────────────────────────
+swaylock-effects
+lisgd
+
+# ── Lanceur Walker + backend Elephant et ses fournisseurs ───────────
+walker-bin
+elephant-bin
+elephant-desktopapplications-bin
+elephant-calc-bin
+elephant-clipboard-bin
+elephant-runner-bin
+elephant-symbols-bin
+elephant-providerlist-bin
+elephant-menus-bin
+elephant-websearch-bin
+elephant-files-bin
+elephant-windows-bin
+
+# ── Thème Catppuccin Mocha ──────────────────────────────────────────
+catppuccin-gtk-theme-mocha
+catppuccin-cursors-mocha
+papirus-folders-catppuccin-git

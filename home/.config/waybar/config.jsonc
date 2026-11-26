@@ -1,0 +1,262 @@
+// Waybar — Catppuccin Mocha · Liquid Glass (SwayFX)
+{
+    // « top » est requis pour que SwayFX puisse flouter la barre
+    "layer": "top",
+    "position": "top",
+    "height": 36,
+    "margin-top": 8,
+    "margin-left": 10,
+    "margin-right": 10,
+    "spacing": 4,
+    "reload_style_on_change": true,
+
+    "modules-left": [
+        "custom/launcher",
+        "sway/workspaces",
+        "sway/scratchpad",
+        "sway/mode",
+        "sway/window"
+    ],
+    "modules-center": ["clock"],
+    "modules-right": [
+        "group/media",
+        "tray",
+        "custom/rotation",
+        "idle_inhibitor",
+        "power-profiles-daemon",
+        "backlight",
+        "wireplumber",
+        "network",
+        "bluetooth",
+        "battery",
+        "custom/notification",
+        "custom/power"
+    ],
+
+    "custom/launcher": {
+        "format": "󰣇",
+        "tooltip-format": "Applications",
+        "on-click": "walker"
+    },
+
+    // Seuls les espaces occupés (ou actif) sont affichés, par leur numéro
+    "sway/workspaces": {
+        "disable-scroll": false,
+        "all-outputs": false,
+        "format": "{name}"
+    },
+
+    "sway/scratchpad": {
+        "format": "{icon} {count}",
+        "show-empty": false,
+        "format-icons": ["\uf2d2", "\uf2d2"],
+        "tooltip": true,
+        "tooltip-format": "{app}: {title}",
+        "on-click": "swaymsg scratchpad show"
+    },
+
+    "sway/mode": {
+        "format": "󰩨 {}"
+    },
+
+    "sway/window": {
+        "format": "{title}",
+        "max-length": 50,
+        "icon": true,
+        "icon-size": 16
+    },
+
+    "clock": {
+        "interval": 1,
+        "locale": "fr_CH.UTF-8",
+        "format": "{:%a %d %b  %H:%M:%S}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode": "month",
+            "weeks-pos": "left",
+            "on-scroll": 1,
+            "format": {
+                "months": "<span color='#cba6f7'><b>{}</b></span>",
+                "days": "<span color='#cdd6f4'>{}</span>",
+                "weeks": "<span color='#94e2d5'><b>S{}</b></span>",
+                "weekdays": "<span color='#f9e2af'><b>{}</b></span>",
+                "today": "<span color='#f38ba8'><b><u>{}</u></b></span>"
+            }
+        },
+        "on-click": "gtk-launch org.gnome.Calendar",
+        "actions": {
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        }
+    },
+
+    // Lecture en cours (tout lecteur MPRIS), masqué quand rien ne joue
+    "group/media": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/media-prev",
+            "custom/media-toggle",
+            "custom/media-next",
+            "mpris"
+        ]
+    },
+
+    "custom/media-prev": {
+        "exec": "~/.config/waybar/scripts/media-button.sh prev",
+        "return-type": "json",
+        "tooltip": false,
+        "on-click": "playerctl previous"
+    },
+
+    "custom/media-toggle": {
+        "exec": "~/.config/waybar/scripts/media-button.sh toggle",
+        "return-type": "json",
+        "tooltip": false,
+        "on-click": "playerctl play-pause"
+    },
+
+    "custom/media-next": {
+        "exec": "~/.config/waybar/scripts/media-button.sh next",
+        "return-type": "json",
+        "tooltip": false,
+        "on-click": "playerctl next"
+    },
+
+    "mpris": {
+        "format": "{player_icon}   {dynamic}",
+        "format-paused": "{player_icon}   {dynamic}",
+        "format-stopped": "",
+        "dynamic-order": ["title", "artist"],
+        "dynamic-separator": " · ",
+        "dynamic-len": 40,
+        "player-icons": {
+            "default": "\uf001",
+            "spotify": "\uf1bc",
+            "brave": "\uf167",
+            "chromium": "\uf167",
+            "firefox": "\uf167"
+        },
+        "tooltip-format": "{player} : {title}\n{artist} — {album}",
+        "on-click": "playerctl play-pause",
+        "on-scroll-up": "playerctl next",
+        "on-scroll-down": "playerctl previous"
+    },
+
+    "tray": {
+        "icon-size": 16,
+        "spacing": 10
+    },
+
+    "custom/rotation": {
+        "exec": "~/.config/sway/scripts/rotation-lock.sh status",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 8,
+        "on-click": "~/.config/sway/scripts/rotation-lock.sh toggle"
+    },
+
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": {
+            "activated": "󰅶",
+            "deactivated": "󰾪"
+        },
+        "tooltip-format-activated": "Mise en veille bloquée",
+        "tooltip-format-deactivated": "Mise en veille automatique"
+    },
+
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "Profil d'énergie : {profile}",
+        "format-icons": {
+            "default": "\uf0e7",
+            "performance": "\uf135",
+            "balanced": "\uf24e",
+            "power-saver": "\uf06c"
+        }
+    },
+
+    "backlight": {
+        "device": "intel_backlight",
+        "format": "{icon}",
+        "tooltip-format": "Luminosité : {percent} %",
+        "format-icons": ["󰃞", "󰃟", "󰃠"],
+        "on-scroll-up": "swayosd-client --brightness raise",
+        "on-scroll-down": "swayosd-client --brightness lower"
+    },
+
+    "wireplumber": {
+        "format": "{icon}",
+        "format-muted": "󰝟",
+        "tooltip-format": "{node_name} : {volume} %",
+        "format-icons": ["󰕿", "󰖀", "󰕾"],
+        "on-click": "pavucontrol",
+        "on-click-right": "swayosd-client --output-volume mute-toggle",
+        "on-scroll-up": "swayosd-client --output-volume raise",
+        "on-scroll-down": "swayosd-client --output-volume lower"
+    },
+
+    "network": {
+        "format-wifi": "{icon}",
+        "format-ethernet": "󰈀",
+        "format-linked": "󰈀",
+        "format-disconnected": "󰤮",
+        "format-icons": ["󰤟", "󰤢", "󰤥", "󰤨"],
+        "tooltip-format-wifi": "{essid} ({signalStrength} %)\n{ipaddr}",
+        "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
+        "tooltip-format-disconnected": "Déconnecté",
+        "on-click": "nm-connection-editor"
+    },
+
+    "bluetooth": {
+        "format": "󰂯",
+        "format-disabled": "󰂲",
+        "format-off": "󰂲",
+        "format-connected": "󰂱",
+        "tooltip-format": "{controller_alias}\t{controller_address}",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "tooltip-format-enumerate-connected-battery": "{device_alias}  {device_battery_percentage} %",
+        "on-click": "blueman-manager"
+    },
+
+    "battery": {
+        "interval": 30,
+        "states": {
+            "warning": 25,
+            "critical": 10
+        },
+        "format": "{icon} {capacity}%",
+        "format-charging": "󰂄 {capacity}%",
+        "format-plugged": "󰚥 {capacity}%",
+        "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+        "tooltip-format": "{timeTo}\n{power} W"
+    },
+
+    "custom/notification": {
+        "tooltip": false,
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "󱅫",
+            "none": "󰂚",
+            "dnd-notification": "󰂛",
+            "dnd-none": "󰂛",
+            "inhibited-notification": "󱅫",
+            "inhibited-none": "󰂚",
+            "dnd-inhibited-notification": "󰂛",
+            "dnd-inhibited-none": "󰂛"
+        },
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true
+    },
+
+    "custom/power": {
+        "format": "⏻",
+        "tooltip-format": "Alimentation",
+        "on-click": "walker -m menus:power"
+    }
+}

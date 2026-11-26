@@ -1,0 +1,23 @@
+# Walker — complète /etc/xdg/walker/config.toml
+theme = "catppuccin-glass"
+# Saisie au clavier immédiate (sinon Sway ne donne pas le focus au lanceur)
+force_keyboard_focus = true
+close_when_open = true
+click_to_close = true
+single_click_activation = true
+selection_wrap = true
+hide_action_hints = false
+
+[placeholders]
+"default"   = { input = "Rechercher…", list = "Aucun résultat" }
+"clipboard" = { input = "Historique du presse-papiers", list = "Presse-papiers vide" }
+"windows"   = { input = "Fenêtres ouvertes", list = "Aucune fenêtre" }
+"menus:power" = { input = "Alimentation", list = "" }
+
+[providers]
+default = ["desktopapplications", "calc", "menus", "websearch"]
+empty = ["desktopapplications"]
+
+[keybinds]
+next = ["Down", "ctrl j", "Tab"]
+previous = ["Up", "ctrl k", "shift ISO_Left_Tab"]
