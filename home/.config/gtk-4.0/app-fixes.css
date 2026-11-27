@@ -51,3 +51,12 @@
 .colorsetter.colorsetter.colorsetter:checked {
     box-shadow: inset 0px -3px 0px 0px @colorsetter_fg_color;
 }
+
+/* ── SwayOSD : pas d'ombre de fenêtre du thème ─────────────────────── */
+/* (SwayFX floute les pixels semi-transparents de l'ombre → halo) */
+window#osd,
+window#osd.csd,
+window#osd.background {
+    box-shadow: none;
+    outline: none;
+}

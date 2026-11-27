@@ -33,8 +33,27 @@ window#waybar {
     color: @text;
 }
 
-tooltip {
-    background: alpha(@base, 0.92);
+/* La fenêtre de l'infobulle reste transparente et sans ombre ; seule la
+   pilule intérieure est dessinée (sinon un rectangle apparaît autour). */
+tooltip,
+tooltip.background,
+tooltip.background.csd {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+}
+
+tooltip decoration {
+    background-color: transparent;
+    box-shadow: none;
+    border: none;
+}
+
+tooltip > box {
+    margin: 0;
+    padding: 6px 12px;
+    background-color: alpha(@base, 0.94);
     border: 1px solid alpha(@mauve, 0.35);
     border-radius: 12px;
 }
