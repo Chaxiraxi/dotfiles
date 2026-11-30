@@ -49,6 +49,7 @@ réutilise les applications et les réglages.
 | Verrouillage | swaylock-effects + swayidle | `~/.config/swaylock/`, `sway/scripts/idle.sh` |
 | Profils d'écrans | kanshi | `~/.config/kanshi/` |
 | Terminal | kitty (palette Catppuccin « vive ») | `~/.config/kitty/` |
+| Multiplexeur | tmux (truecolor, index à partir de 1, souris) | `~/.config/tmux/tmux.conf` |
 | Fond d'écran | awww (transitions animées) | `sway/scripts/wallpaper.sh` |
 | Dock (mode tablette) | nwg-dock | `~/.config/nwg-dock/`, `~/.cache/nwg-dock-pinned` |
 | Clavier virtuel (mode tablette) | squeekboard | `~/.config/gtk-3.0/gtk.css` |
@@ -72,7 +73,7 @@ dotfiles/
 │   ├── .config/
 │   │   ├── sway/            # config, config.d/, scripts/, README.md (aide-mémoire)
 │   │   ├── waybar/  walker/  elephant/  swaync/  swayosd/  swaylock/
-│   │   ├── kanshi/  kitty/  nwg-dock/  gtk-3.0/  gtk-4.0/  environment.d/
+│   │   ├── kanshi/  kitty/  tmux/  nwg-dock/  gtk-3.0/  gtk-4.0/  environment.d/
 │   │   └── brave-origin-flags.conf  chatgpt-flags.conf  spotify-flags.conf
 │   ├── .local/share/applications/sway-mimeapps.list
 │   └── .cache/nwg-dock-pinned
