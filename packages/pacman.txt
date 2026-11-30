@@ -45,6 +45,7 @@ git
 # ── Terminal, thèmes et polices ─────────────────────────────────────
 kitty
 tmux
+yazi
 papirus-icon-theme
 ttf-jetbrains-mono-nerd
 adwaita-fonts
