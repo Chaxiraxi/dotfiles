@@ -10,11 +10,18 @@ polkit
 polkit-gnome
 gnome-keyring
 
+# ── Gestionnaire de connexion (SDDM + thème sddm-astronaut) ─────────
+sddm
+qt6-svg
+qt6-virtualkeyboard
+qt6-multimedia-ffmpeg
+
 # ── Interface (barre, notifications, OSD, dock, fond d'écran…) ──────
 waybar
 swaync
 swayosd
 swayidle
+hyprlock
 kanshi
 nwg-dock
 squeekboard
@@ -23,6 +30,7 @@ swaybg
 
 # ── Utilitaires ─────────────────────────────────────────────────────
 grim
+imagemagick
 slurp
 satty
 wl-clipboard

@@ -130,5 +130,6 @@ cat <<EOF
 Étapes suivantes (voir README.md) :
   1. Déployer les dotfiles :   stow --dir="$REPO_DIR" --target="\$HOME" home
   2. Installer les fichiers système (zsh, keyd, udev) avec sudo
-  3. Se déconnecter et choisir la session « Sway » dans le gestionnaire de connexion
+  3. Installer le thème SDDM et remplacer GDM par SDDM
+  4. Redémarrer et choisir la session « Sway » dans SDDM
 EOF

@@ -3,8 +3,7 @@
 # ── Compositeur (remplace « sway ») ─────────────────────────────────
 swayfx
 
-# ── Verrouillage, gestes tactiles ───────────────────────────────────
-swaylock-effects
+# ── Gestes tactiles ─────────────────────────────────────────────────
 lisgd
 
 # ── Lanceur Walker + backend Elephant et ses fournisseurs ───────────

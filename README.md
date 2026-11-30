@@ -13,7 +13,7 @@ réutilise les applications et les réglages.
   autosuggestions, coloration syntaxique, eza et fastfetch.
 
 > Machine de référence : Lenovo Yoga 83DJ (Intel Arc, écran 2880×1800 @ 120 Hz,
-> tactile + stylet Wacom HID 53B7), Arch Linux, GDM, clavier suisse romand.
+> tactile + stylet Wacom HID 53B7), Arch Linux, SDDM, clavier suisse romand.
 > Sur une autre machine, voir [Adapter à son matériel](#adapter-à-son-matériel).
 
 ---
@@ -27,7 +27,8 @@ réutilise les applications et les réglages.
   - [2. Installer les dépendances](#2-installer-les-dépendances)
   - [3. Déployer les dotfiles](#3-déployer-les-dotfiles)
   - [4. Installer les fichiers système](#4-installer-les-fichiers-système)
-  - [5. Premier lancement](#5-premier-lancement)
+  - [5. Gestionnaire de connexion SDDM](#5-gestionnaire-de-connexion-sddm)
+  - [6. Premier lancement](#6-premier-lancement)
 - [Raccourcis](#raccourcis)
 - [Adapter à son matériel](#adapter-à-son-matériel)
 - [Cohabitation avec GNOME](#cohabitation-avec-gnome)
@@ -46,7 +47,8 @@ réutilise les applications et les réglages.
 | Lanceur, Alt+Tab, presse-papiers, menu d'alimentation | Walker + Elephant | `~/.config/walker/`, `~/.config/elephant/` |
 | Notifications et réglages rapides | SwayNC | `~/.config/swaync/` |
 | OSD volume / luminosité | SwayOSD | `~/.config/swayosd/` |
-| Verrouillage | swaylock-effects + swayidle | `~/.config/swaylock/`, `sway/scripts/idle.sh` |
+| Écran de connexion | SDDM + thème [sddm-astronaut](https://github.com/Keyitdev/sddm-astronaut-theme) « Hyprland Kath » | `/etc/sddm.conf.d/` |
+| Verrouillage | hyprlock + swayidle (verre dépoli, reconnaissance faciale Irlume) | `~/.config/hypr/hyprlock.conf`, `sway/scripts/{idle,lock}.sh` |
 | Profils d'écrans | kanshi | `~/.config/kanshi/` |
 | Terminal | kitty (palette Catppuccin « vive ») | `~/.config/kitty/` |
 | Multiplexeur | tmux (truecolor, index à partir de 1, souris) | `~/.config/tmux/tmux.conf` |
@@ -72,18 +74,21 @@ dotfiles/
 ├── home/                    # paquet stow → déployé dans $HOME
 │   ├── .config/
 │   │   ├── sway/            # config, config.d/, scripts/, README.md (aide-mémoire)
-│   │   ├── waybar/  walker/  elephant/  swaync/  swayosd/  swaylock/
+│   │   ├── waybar/  walker/  elephant/  swaync/  swayosd/  hypr/ (hyprlock)
 │   │   ├── kanshi/  kitty/  tmux/  nwg-dock/  gtk-3.0/  gtk-4.0/  environment.d/
 │   │   └── brave-origin-flags.conf  chatgpt-flags.conf  spotify-flags.conf
 │   ├── .local/share/applications/sway-mimeapps.list
 │   └── .cache/nwg-dock-pinned
 ├── system/                  # fichiers à copier dans / (root)
-│   └── etc/
-│       ├── zsh/zshrc
-│       ├── keyd/default.conf
-│       └── udev/rules.d/70-touchscreen-gestures.rules
+│   ├── etc/
+│   │   ├── zsh/zshrc
+│   │   ├── keyd/default.conf
+│   │   ├── sddm.conf.d/      # thème, mise à l'échelle HiDPI, clavier virtuel
+│   │   └── udev/rules.d/70-touchscreen-gestures.rules
+│   └── usr/share/sddm/themes/sddm-astronaut-theme/Themes/
+│       └── hyprland_kath_custom.conf   # thème « Hyprland Kath », flou renforcé
 └── docs/
-    └── irlume-swaylock.md   # reconnaissance faciale sur l'écran de verrouillage
+    └── irlume-hyprlock.md   # reconnaissance faciale : verrouillage et SDDM
 ```
 
 ---
@@ -182,6 +187,13 @@ Enfin, rendre les scripts exécutables (normalement conservé par git) :
 chmod +x ~/.config/sway/scripts/*.sh ~/.config/waybar/scripts/*.sh
 ```
 
+Avatar de l'écran de verrouillage : hyprlock affiche `~/.config/hypr/avatar.png`,
+un lien vers la photo de profil du compte (définie dans les Paramètres GNOME) :
+
+```sh
+ln -sfn /var/lib/AccountsService/icons/$USER ~/.config/hypr/avatar.png
+```
+
 ### 4. Installer les fichiers système
 
 Ces fichiers appartiennent à root : ils sont **copiés**, pas liés.
@@ -207,10 +219,48 @@ sudo udevadm trigger --subsystem-match=input --action=change
 > `/etc/zsh/zprofile` est celui fourni par le paquet `zsh` et n'est pas
 > modifié. Les réglages personnels (alias, `PATH`…) vont dans `~/.zshrc`.
 
-### 5. Premier lancement
+### 5. Gestionnaire de connexion SDDM
 
-1. Se déconnecter et choisir la session **Sway** dans le gestionnaire de
-   connexion.
+SDDM remplace GDM, avec le thème **Hyprland Kath** de
+[sddm-astronaut](https://github.com/Keyitdev/sddm-astronaut-theme) (fond
+animé, panneau flouté à gauche). Les paquets (`sddm`, `qt6-svg`,
+`qt6-virtualkeyboard`, `qt6-multimedia-ffmpeg`) sont dans `packages/pacman.txt`.
+
+```sh
+cd ~/dotfiles
+THEME=/usr/share/sddm/themes/sddm-astronaut-theme
+
+# Thème sddm-astronaut et ses polices
+sudo git clone -b master --depth 1 https://github.com/keyitdev/sddm-astronaut-theme.git "$THEME"
+sudo cp -r "$THEME"/Fonts/* /usr/share/fonts/
+
+# Variante « Hyprland Kath » au flou renforcé (fichier séparé : un git pull du thème ne l'écrase pas)
+sudo install -Dm644 system/usr/share/sddm/themes/sddm-astronaut-theme/Themes/hyprland_kath_custom.conf \
+    "$THEME/Themes/hyprland_kath_custom.conf"
+sudo sed -i 's|^ConfigFile=.*|ConfigFile=Themes/hyprland_kath_custom.conf|' "$THEME/metadata.desktop"
+
+# Réglages SDDM : thème, mise à l'échelle HiDPI (même facteur que Sway), clavier virtuel
+sudo install -Dm644 -t /etc/sddm.conf.d system/etc/sddm.conf.d/*.conf
+
+# Remplacer GDM (pris en compte au prochain démarrage ; GDM reste installé)
+sudo systemctl disable gdm.service
+sudo systemctl enable sddm.service
+```
+
+- **Aperçu sans se déconnecter** :
+  `sddm-greeter-qt6 --test-mode --theme /usr/share/sddm/themes/sddm-astronaut-theme/`
+  (sous Sway, l'aperçu est déjà mis à l'échelle par Sway).
+- **Choix de la session** : bouton « Session » en bas du panneau. SDDM retient
+  la dernière session utilisée (Sway ou GNOME).
+- **Mise à l'échelle** : `hidpi.conf` applique `QT_SCALE_FACTOR=1.6667`, à
+  adapter à l'échelle de l'écran (`30-output.conf`).
+- **Reconnaissance faciale** : `irlume login enable --apply` relie SDDM
+  (voir [docs/irlume-hyprlock.md](docs/irlume-hyprlock.md)).
+- **Revenir à GDM** : `sudo systemctl disable sddm && sudo systemctl enable gdm`.
+
+### 6. Premier lancement
+
+1. Redémarrer et choisir la session **Sway** dans SDDM.
 2. Au démarrage, Sway applique lui-même le thème GTK, les icônes et le curseur
    (`gsettings`), lance la barre, les notifications, le lanceur, etc.
 3. Vérifier la configuration à tout moment :
@@ -219,8 +269,8 @@ sudo udevadm trigger --subsystem-match=input --action=change
    sway --validate -c ~/.config/sway/config
    ```
 
-Pour la reconnaissance faciale avec Irlume sur l'écran de verrouillage, voir
-[docs/irlume-swaylock.md](docs/irlume-swaylock.md).
+Pour la reconnaissance faciale avec Irlume sur l'écran de verrouillage et
+SDDM, voir [docs/irlume-hyprlock.md](docs/irlume-hyprlock.md).
 
 ---
 
@@ -271,6 +321,8 @@ Les valeurs propres à la machine de référence se trouvent ici :
 | Écran tactile (gestes) | `Wacom HID 53B7 Finger` | `sway/scripts/touch-gestures.sh`, `system/etc/udev/rules.d/70-touchscreen-gestures.rules` |
 | Rétroéclairage | `intel_backlight` | `waybar/config.jsonc`, `swaync/config.json` |
 | Secteur (veille sur batterie) | `ADP1` | `sway/scripts/idle.sh` |
+| Écran de verrouillage | `eDP-1`, tailles en pixels physiques (×1.667), carte 700×900, UID 1000 (`/run/user/1000`), batterie `BAT0` | `hypr/hyprlock.conf`, `sway/scripts/lock.sh` (même taille de carte dans les deux) |
+| Écran de connexion | `QT_SCALE_FACTOR=1.6667` | `system/etc/sddm.conf.d/hidpi.conf` |
 | Fond d'écran | `~/Images/Wallpapers/evening-sky.png` | `sway/config.d/00-variables.conf` (`$wallpaper`) |
 | Navigateur | `brave-origin` | `sway/config.d/00-variables.conf` (`$browser`) |
 | Favoris du dock | Kitty, Brave, Nautilus, Telegram, ChatGPT, Rnote, Spotify | `~/.cache/nwg-dock-pinned` |
@@ -318,6 +370,11 @@ La session Sway coexiste avec GNOME, mais certains réglages sont **partagés** 
   libinput par défaut : clic milieu / clic droit).
 - **Vue d'ensemble des fenêtres** façon GNOME : non disponible, `Alt+Tab`
   ouvre une recherche de fenêtres.
+- **hyprlock** ne met pas ses éléments à l'échelle de l'écran : les tailles de
+  `hyprlock.conf` sont en pixels physiques, calculées pour l'écran interne.
+  hyprlock ne sait flouter que tout le fond : `lock.sh` prépare la zone de la
+  carte, plus floutée, uniquement pour `eDP-1` (sur un écran externe, la
+  carte n'a que sa teinte).
 
 ## Mettre à jour et désinstaller
 
@@ -333,7 +390,7 @@ Supprimer les liens (les fichiers du dépôt sont conservés) :
 stow --no-folding -D -v --dir="$HOME/dotfiles" --target="$HOME" home
 ```
 
-Les fichiers système copiés à l'étape 4 se retirent à la main.
+Les fichiers système copiés aux étapes 4 et 5 se retirent à la main.
 
 ## Crédits
 

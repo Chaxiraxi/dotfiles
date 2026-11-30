@@ -12,6 +12,6 @@ exec swayidle -w \
     timeout 300 'loginctl lock-session' \
     timeout 330 'swaymsg "output * power off"' resume 'swaymsg "output * power on"' \
     timeout 600 '[ "$(cat /sys/class/power_supply/ADP1/online)" = 0 ] && systemctl suspend' \
-    before-sleep 'loginctl lock-session; sleep 0.5' \
-    lock 'pgrep -x swaylock >/dev/null || swaylock -f' \
-    unlock 'pkill -USR1 -x swaylock'
+    before-sleep 'loginctl lock-session; sleep 1' \
+    lock "$scripts/lock.sh &" \
+    unlock 'pkill -USR1 -x hyprlock'

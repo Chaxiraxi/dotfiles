@@ -51,6 +51,6 @@ clavier virtuel automatique, dock des favoris, gestes tactiles, pavé désactiv�
 ## Fichiers
 
 - `config.d/` : configuration Sway découpée
-- `scripts/` : mode tablette, rotation, gestes, captures, inactivité…
-- `~/.config/{waybar,walker,swaync,swayosd,swaylock,kanshi,kitty,nwg-dock,elephant}`
+- `scripts/` : mode tablette, rotation, gestes, captures, inactivité, verrouillage…
+- `~/.config/{waybar,walker,swaync,swayosd,hypr,kanshi,kitty,nwg-dock,elephant}`
 - Fonds d'écran : `~/Images/Wallpapers` (changer `$wallpaper` dans `config.d/00-variables.conf`)
