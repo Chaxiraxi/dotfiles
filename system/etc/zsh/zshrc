@@ -80,10 +80,21 @@ _auto_ls() {
 autoload -Uz add-zsh-hook
 add-zsh-hook chpwd _auto_ls
 
+# En root (sudo su…), DISPLAY hérité pointe vers un Xwayland qui refuse root :
+# on le retire pour que fastfetch n'essaie pas X11 (« Authorization required »)
+_fastfetch() {
+  [[ -o interactive ]] && (( $+commands[fastfetch] )) || return
+  if (( EUID == 0 )); then
+    env -u DISPLAY -u WAYLAND_DISPLAY fastfetch "$@"
+  else
+    fastfetch "$@"
+  fi
+}
+
 # fastfetch automatique après chaque clear (commande `clear` et Ctrl+L)
 clear() {
   command clear "$@"
-  [[ -o interactive ]] && (( $+commands[fastfetch] )) && fastfetch
+  _fastfetch
 }
 _clear_fastfetch_widget() {
   zle -I
@@ -240,6 +251,4 @@ ZSH_HIGHLIGHT_STYLES[double-quoted-argument]='fg=yellow'
 ZSH_HIGHLIGHT_STYLES[comment]='fg=8,italic'
 
 # ── Fastfetch à l'ouverture d'un terminal interactif ──
-if [[ -o interactive ]] && command -v fastfetch >/dev/null; then
-  fastfetch
-fi
+_fastfetch

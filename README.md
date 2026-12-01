@@ -111,7 +111,8 @@ Le script installe les paquets de `packages/pacman.txt`, `yay` s'il manque,
 puis les paquets de `packages/aur.txt`. Il applique ensuite quelques réglages
 annexes : service de profils d'énergie s'il n'y en a aucun, activation de
 `keyd` et `bluetooth`, dossiers Papirus en mauve, téléchargement des fonds
-d'écran dans `~/Images/Wallpapers`.
+d'écran Catppuccin dans `~/Images/Wallpapers` (le fond par défaut,
+`spacewar.png`, est fourni par le dépôt et déployé à l'étape 3).
 
 ```sh
 ./install-deps.sh              # tout installer
@@ -180,6 +181,11 @@ stow --no-folding -v --dir="$PWD" --target="$HOME" home
   stow --no-folding --adopt -v --dir="$PWD" --target="$HOME" home
   git diff
   ```
+
+Le fond d'écran par défaut, `home/Images/Wallpapers/spacewar.png`, est déployé
+au même titre que la config. Pour en changer :
+`~/.config/sway/scripts/wallpaper.sh ~/Images/Wallpapers/autre.png` (le choix
+est mémorisé et réappliqué à l'ouverture de session).
 
 Enfin, rendre les scripts exécutables (normalement conservé par git) :
 
@@ -323,7 +329,7 @@ Les valeurs propres à la machine de référence se trouvent ici :
 | Secteur (veille sur batterie) | `ADP1` | `sway/scripts/idle.sh` |
 | Écran de verrouillage | `eDP-1`, tailles en pixels physiques (×1.667), carte 700×900, UID 1000 (`/run/user/1000`), batterie `BAT0` | `hypr/hyprlock.conf`, `sway/scripts/lock.sh` (même taille de carte dans les deux) |
 | Écran de connexion | `QT_SCALE_FACTOR=1.6667` | `system/etc/sddm.conf.d/hidpi.conf` |
-| Fond d'écran | `~/Images/Wallpapers/evening-sky.png` | `sway/config.d/00-variables.conf` (`$wallpaper`) |
+| Fond d'écran | défaut `~/Images/Wallpapers/spacewar.png`, dernier choix mémorisé dans `~/.local/state/wallpaper` | `sway/scripts/wallpaper.sh` |
 | Navigateur | `brave-origin` | `sway/config.d/00-variables.conf` (`$browser`) |
 | Favoris du dock | Kitty, Brave, Nautilus, Telegram, ChatGPT, Rnote, Spotify | `~/.cache/nwg-dock-pinned` |
 
@@ -395,7 +401,7 @@ Les fichiers système copiés aux étapes 4 et 5 se retirent à la main.
 ## Crédits
 
 - [Catppuccin](https://catppuccin.com) — palette, thème GTK, curseurs, dossiers Papirus.
-- [zhichaoh/catppuccin-wallpapers](https://github.com/zhichaoh/catppuccin-wallpapers) — fonds d'écran.
+- [zhichaoh/catppuccin-wallpapers](https://github.com/zhichaoh/catppuccin-wallpapers) — fonds d'écran (sauf `spacewar.png`).
 - [SwayFX](https://github.com/wlrfx/swayfx), [Walker](https://github.com/abenz1267/walker),
   [SwayNC](https://github.com/ErikReider/SwayNotificationCenter),
   [SwayOSD](https://github.com/ErikReider/SwayOSD), [Waybar](https://github.com/Alexays/Waybar).
