@@ -322,7 +322,7 @@ Les valeurs propres à la machine de référence se trouvent ici :
 | Élément | Valeur actuelle | Fichier(s) |
 |---|---|---|
 | Écran interne | `eDP-1`, 2880×1800 @ 120 Hz, échelle 1.666667 | `sway/config.d/00-variables.conf` (`$laptop`), `30-output.conf`, `kanshi/config`, `scripts/autorotate.sh`, `scripts/tablet-mode.sh` |
-| Écrans externes | profils LG TV, Lenovo L15, projecteur NEC | `kanshi/config` |
+| Écrans externes | profils LG TV, Lenovo L15 (portrait), tout autre écran | `kanshi/config` (modifiable avec kanshi-editor) |
 | Disposition clavier | `ch` / `fr` (suisse romand) | `sway/config.d/20-input.conf` |
 | Pavé tactile / souris | accél. plate, vitesses reprises de GNOME | `sway/config.d/20-input.conf` |
 | Écran tactile (gestes) | `Wacom HID 53B7 Finger` | `sway/scripts/touch-gestures.sh`, `system/etc/udev/rules.d/70-touchscreen-gestures.rules` |
