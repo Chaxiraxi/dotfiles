@@ -52,7 +52,7 @@ réutilise les applications et les réglages.
 | Profils d'écrans | kanshi | `~/.config/kanshi/` |
 | Terminal | kitty (palette Catppuccin « vive ») | `~/.config/kitty/` |
 | Multiplexeur | tmux (truecolor, index à partir de 1, souris) | `~/.config/tmux/tmux.conf` |
-| Fond d'écran | awww (transitions animées) | `sway/scripts/wallpaper.sh` |
+| Fond d'écran | awww (transitions animées, appliqué aussi aux écrans branchés en cours de session) | `sway/scripts/wallpaper.sh` |
 | Dock (mode tablette) | nwg-dock | `~/.config/nwg-dock/`, `~/.cache/nwg-dock-pinned` |
 | Clavier virtuel (mode tablette) | squeekboard | `~/.config/gtk-3.0/gtk.css` |
 | Gestes tactiles (mode tablette) | lisgd | `sway/scripts/touch-gestures.sh` |
@@ -185,7 +185,8 @@ stow --no-folding -v --dir="$PWD" --target="$HOME" home
 Le fond d'écran par défaut, `home/Images/Wallpapers/spacewar.png`, est déployé
 au même titre que la config. Pour en changer :
 `~/.config/sway/scripts/wallpaper.sh ~/Images/Wallpapers/autre.png` (le choix
-est mémorisé et réappliqué à l'ouverture de session).
+est mémorisé et réappliqué à l'ouverture de session). `wallpaper.sh watch`,
+lancé par `30-output.conf`, l'applique aussi à chaque écran branché ensuite.
 
 Enfin, rendre les scripts exécutables (normalement conservé par git) :
 
