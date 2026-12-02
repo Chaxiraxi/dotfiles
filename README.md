@@ -49,7 +49,8 @@ réutilise les applications et les réglages.
 | OSD volume / luminosité | SwayOSD | `~/.config/swayosd/` |
 | Écran de connexion | SDDM + thème [sddm-astronaut](https://github.com/Keyitdev/sddm-astronaut-theme) « Hyprland Kath » | `/etc/sddm.conf.d/` |
 | Verrouillage | hyprlock + swayidle (verre dépoli, reconnaissance faciale Irlume) | `~/.config/hypr/hyprlock.conf`, `sway/scripts/{idle,lock}.sh` |
-| Profils d'écrans | kanshi | `~/.config/kanshi/` |
+| Profils d'écrans | kanshi + [kanshi-editor](https://github.com/rene-langer/kanshi-editor) (éditeur graphique) | `~/.config/kanshi/` |
+| Écran externe : étendu, miroir, présentation | wl-mirror / wl-present, module Waybar | `sway/scripts/display-mode.sh`, `waybar/display-menu.xml` |
 | Terminal | kitty (palette Catppuccin « vive ») | `~/.config/kitty/` |
 | Multiplexeur | tmux (truecolor, index à partir de 1, souris) | `~/.config/tmux/tmux.conf` |
 | Fond d'écran | awww (transitions animées, appliqué aussi aux écrans branchés en cours de session) | `sway/scripts/wallpaper.sh` |
@@ -70,7 +71,8 @@ dotfiles/
 ├── install-deps.sh          # installe toutes les dépendances
 ├── packages/
 │   ├── pacman.txt           # paquets des dépôts officiels
-│   └── aur.txt              # paquets AUR
+│   ├── aur.txt              # paquets AUR
+│   └── kanshi-editor/       # PKGBUILD (ni dans les dépôts, ni dans l'AUR)
 ├── home/                    # paquet stow → déployé dans $HOME
 │   ├── .config/
 │   │   ├── sway/            # config, config.d/, scripts/, README.md (aide-mémoire)
@@ -123,6 +125,14 @@ SUDO=pkexec ./install-deps.sh  # utiliser pkexec au lieu de sudo
 
 > **SwayFX remplace le paquet `sway`** : accepte la suppression de `sway`
 > quand pacman la propose.
+
+**kanshi-editor** (ouvert par un clic sur l'icône d'écran externe de la barre)
+n'est ni dans les dépôts ni dans l'AUR ; le script ne l'installe pas. Il se
+construit avec le PKGBUILD fourni :
+
+```sh
+cd packages/kanshi-editor && makepkg -si
+```
 
 <details>
 <summary>Installation manuelle des dépendances (sans le script)</summary>
@@ -376,6 +386,12 @@ La session Sway coexiste avec GNOME, mais certains réglages sont **partagés** 
   bug d'affichage apparaît.
 - **Boutons du stylet** : Sway ne permet pas de les réaffecter (comportement
   libinput par défaut : clic milieu / clic droit).
+- **Miroir d'écran** : Sway ne sait pas le faire nativement. wl-mirror
+  recopie l'écran interne dans une fenêtre plein écran sur l'écran externe
+  (bandes noires si les proportions diffèrent ;
+  `display-mode.sh mirror '' cover` remplit l'écran en rognant les bords).
+  Une présentation « Une fenêtre » montre une zone fixe : elle ne suit pas
+  la fenêtre si elle est déplacée.
 - **Vue d'ensemble des fenêtres** façon GNOME : non disponible, `Alt+Tab`
   ouvre une recherche de fenêtres.
 - **hyprlock** ne met pas ses éléments à l'échelle de l'écran : les tailles de

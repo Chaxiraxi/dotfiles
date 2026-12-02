@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Menu (clic droit) du module custom/display.
+     Les sous-menus doivent être définis à part et référencés par leur id :
+     un <object> imbriqué dans <property name="submenu"> fait planter Waybar 0.16. -->
+<interface>
+  <object class="GtkMenu" id="present-submenu">
+    <child>
+      <object class="GtkMenuItem" id="present-full">
+        <property name="label">󰍹  Écran entier</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="present-window">
+        <property name="label">󰖯  Une fenêtre…</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="present-region">
+        <property name="label">󰩭  Une zone…</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkSeparatorMenuItem" id="present-separator"/>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="present-freeze">
+        <property name="label">󰏤  Figer / reprendre</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="present-scaling">
+        <property name="label">󰩨  Mise à l'échelle…</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="present-output">
+        <property name="label">󰍺  Écran source…</property>
+      </object>
+    </child>
+  </object>
+
+  <object class="GtkMenu" id="menu">
+    <child>
+      <object class="GtkMenuItem" id="normal">
+        <property name="label">󰍹  Étendu</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="mirror">
+        <property name="label">󰍺  Miroir</property>
+      </object>
+    </child>
+    <child>
+      <object class="GtkMenuItem" id="present">
+        <property name="label">󰐯  Présentation</property>
+        <property name="submenu">present-submenu</property>
+      </object>
+    </child>
+  </object>
+</interface>

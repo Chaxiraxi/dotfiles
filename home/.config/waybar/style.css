@@ -82,6 +82,7 @@ tooltip label {
 #window,
 #clock,
 #tray,
+#custom-display,
 #custom-rotation,
 #idle_inhibitor,
 #power-profiles-daemon,
@@ -103,6 +104,7 @@ tooltip label {
 #custom-launcher:hover,
 #scratchpad:hover,
 #clock:hover,
+#custom-display:hover,
 #custom-rotation:hover,
 #idle_inhibitor:hover,
 #power-profiles-daemon:hover,
@@ -232,9 +234,31 @@ window#waybar.empty #window {
     background: alpha(@red, 0.3);
 }
 
+#custom-display.hidden,
 #custom-rotation.hidden {
     padding: 0;
     margin: 0;
+}
+
+#custom-display.mirror  { color: @sapphire; }
+#custom-display.present { color: @peach; }
+
+/* Menu du clic droit (écran externe) */
+menu {
+    padding: 6px;
+    background-color: alpha(@base, 0.94);
+    border: 1px solid alpha(@mauve, 0.35);
+    border-radius: 12px;
+}
+
+menu menuitem {
+    padding: 6px 12px;
+    border-radius: 8px;
+    color: @text;
+}
+
+menu menuitem:hover {
+    background-color: alpha(@mauve, 0.25);
 }
 
 #custom-rotation.locked,

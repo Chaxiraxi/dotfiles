@@ -21,6 +21,7 @@
     "modules-right": [
         "group/media",
         "tray",
+        "custom/display",
         "custom/rotation",
         "idle_inhibitor",
         "power-profiles-daemon",
@@ -145,6 +146,25 @@
     "tray": {
         "icon-size": 16,
         "spacing": 10
+    },
+
+    // Écran externe (visible seulement s'il est branché)
+    "custom/display": {
+        "exec": "~/.config/sway/scripts/display-mode.sh watch",
+        "return-type": "json",
+        "on-click": "kanshi-editor",
+        "menu": "on-click-right",
+        "menu-file": "~/.config/waybar/display-menu.xml",
+        "menu-actions": {
+            "normal": "~/.config/sway/scripts/display-mode.sh normal",
+            "mirror": "~/.config/sway/scripts/display-mode.sh mirror",
+            "present-full": "~/.config/sway/scripts/display-mode.sh full",
+            "present-window": "~/.config/sway/scripts/display-mode.sh window",
+            "present-region": "~/.config/sway/scripts/display-mode.sh region",
+            "present-freeze": "~/.config/sway/scripts/display-mode.sh freeze",
+            "present-scaling": "~/.config/sway/scripts/display-mode.sh scaling",
+            "present-output": "~/.config/sway/scripts/display-mode.sh output"
+        }
     },
 
     "custom/rotation": {

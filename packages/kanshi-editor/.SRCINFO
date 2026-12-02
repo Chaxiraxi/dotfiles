@@ -1,0 +1,21 @@
+pkgbase = kanshi-editor
+	pkgdesc = Visual editor for kanshi display profiles (sway / wlroots)
+	pkgver = 0.1.0
+	pkgrel = 1
+	url = https://github.com/rene-langer/kanshi-editor
+	arch = any
+	license = MIT
+	depends = gtk4
+	depends = libadwaita
+	depends = pango
+	depends = python
+	depends = python-cairo
+	depends = python-gobject
+	optdepends = kanshi: reload, switch and show the active profile
+	optdepends = grim: live screen miniatures
+	optdepends = sway: list connected displays through swaymsg
+	optdepends = wlr-randr: list connected displays on other wlroots compositors
+	source = kanshi-editor-0.1.0.tar.gz::https://github.com/rene-langer/kanshi-editor/archive/refs/tags/v0.1.0.tar.gz
+	sha256sums = 55724c65613bec9bd5e670f58aa726a177de3dab7d82e5e8de9e3a1a33d6b3f3
+
+pkgname = kanshi-editor

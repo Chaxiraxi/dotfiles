@@ -1,0 +1,42 @@
+# Maintainer: chaxiraxi
+
+pkgname=kanshi-editor
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='Visual editor for kanshi display profiles (sway / wlroots)'
+arch=('any')
+url='https://github.com/rene-langer/kanshi-editor'
+license=('MIT')
+depends=(
+  'gtk4'
+  'libadwaita'
+  'pango'
+  'python'
+  'python-cairo'
+  'python-gobject'
+)
+optdepends=(
+  'kanshi: reload, switch and show the active profile'
+  'grim: live screen miniatures'
+  'sway: list connected displays through swaymsg'
+  'wlr-randr: list connected displays on other wlroots compositors'
+)
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('55724c65613bec9bd5e670f58aa726a177de3dab7d82e5e8de9e3a1a33d6b3f3')
+
+check() {
+  cd "$pkgname-$pkgver"
+  # tests.test_window a besoin d'un vrai affichage
+  python -m unittest tests.test_config tests.test_layout
+}
+
+package() {
+  cd "$pkgname-$pkgver"
+  make install PREFIX=/usr DESTDIR="$pkgdir"
+  python -m compileall -q -d /usr/share/kanshi-editor/kanshi_editor \
+    "$pkgdir/usr/share/kanshi-editor/kanshi_editor"
+  python -O -m compileall -q -d /usr/share/kanshi-editor/kanshi_editor \
+    "$pkgdir/usr/share/kanshi-editor/kanshi_editor"
+  install -Dm644 LICENSE -t "$pkgdir/usr/share/licenses/$pkgname"
+  install -Dm644 README.md -t "$pkgdir/usr/share/doc/$pkgname"
+}

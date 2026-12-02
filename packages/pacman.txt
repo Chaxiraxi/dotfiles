@@ -33,6 +33,7 @@ grim
 imagemagick
 slurp
 satty
+wl-mirror
 wl-clipboard
 brightnessctl
 playerctl

@@ -44,6 +44,16 @@ Aide-mémoire. Choisir la session **Sway** dans le gestionnaire de connexion.
   - 2 doigts depuis le bas = lanceur ;
   - 3 doigts vers le bas = fermer la fenêtre.
 
+## Écran externe
+
+Une icône apparaît dans la barre quand un écran externe est branché :
+
+- **clic** : kanshi-editor (disposition, résolution, rotation, profils) ;
+- **clic droit** : *Étendu*, *Miroir*, ou *Présentation* ▸ écran entier,
+  une fenêtre, une zone, figer / reprendre, mise à l'échelle, écran source.
+
+Mêmes modes en ligne de commande : `scripts/display-mode.sh normal|mirror|present|full|window|region|freeze|scaling|output`.
+
 ## Mode tablette
 
 Replier l'écran à 180° active : rotation automatique (verrou dans la barre),
