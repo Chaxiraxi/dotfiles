@@ -294,6 +294,7 @@ Aide-mémoire complet : [`home/.config/sway/README.md`](home/.config/sway/README
 | `Alt+V` / `Alt+Shift+V` | Presse-papiers / notifications et réglages rapides |
 | `Alt+h/j/k/l` / `Alt+Shift+h/j/k/l` | Focus / déplacer la fenêtre |
 | `Alt+1…0` / `Alt+Shift+1…0` | Aller à l'espace / y envoyer la fenêtre |
+| `Alt+Shift+A` / `Alt+Shift+D` | Envoyer l'espace courant sur l'écran de gauche / droite |
 | `Alt+Échap` / `Alt+Shift+E` | Verrouiller / menu d'alimentation |
 | `Impr` / `Maj+Impr` / `Alt+Impr` | Capture zone / écran / fenêtre |
 

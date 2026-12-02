@@ -20,6 +20,7 @@ Aide-mémoire. Choisir la session **Sway** dans le gestionnaire de connexion.
 | `Alt+Ctrl+h/j/k/l` | Redimensionner |
 | `Alt+1…0` / `Alt+Shift+1…0` | Aller à l'espace / y envoyer la fenêtre |
 | `Alt+Shift+Tab` | Espace précédent (aller-retour) |
+| `Alt+Shift+A` / `Alt+Shift+D` | Envoyer l'espace courant sur l'écran de gauche / droite |
 | `Alt+F` | Plein écran |
 | `Alt+Shift+Espace` | Flottant ⇄ mosaïque |
 | `Alt+Ctrl+Espace` | Focus flottant ⇄ mosaïque |
