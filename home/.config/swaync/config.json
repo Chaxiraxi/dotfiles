@@ -94,6 +94,20 @@
           "update-command": "sh -c '~/.config/sway/scripts/rotation-lock.sh locked && echo true || echo false'"
         },
         {
+          "label": "󰓶  Tablette",
+          "type": "toggle",
+          "active": false,
+          "command": "sh -c '[ \"$SWAYNC_TOGGLE_STATE\" = true ] && ~/.config/sway/scripts/tablet-mode.sh on || ~/.config/sway/scripts/tablet-mode.sh off'",
+          "update-command": "sh -c '~/.config/sway/scripts/tablet-mode.sh status'"
+        },
+        {
+          "label": "󰌌  Clavier",
+          "type": "toggle",
+          "active": false,
+          "command": "sh -c '[ \"$SWAYNC_TOGGLE_STATE\" = true ] && { swaync-client -cp; ~/.config/sway/scripts/osk.sh show; } || ~/.config/sway/scripts/osk.sh hide'",
+          "update-command": "sh -c '~/.config/sway/scripts/osk.sh visible'"
+        },
+        {
           "label": "󰹑  Capture",
           "command": "sh -c 'swaync-client -cp; sleep 0.4; ~/.config/sway/scripts/screenshot.sh region'"
         },

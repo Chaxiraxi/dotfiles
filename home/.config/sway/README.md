@@ -56,12 +56,32 @@ Mêmes modes en ligne de commande : `scripts/display-mode.sh normal|mirror|prese
 
 ## Mode tablette
 
-Replier l'écran à 180° active : rotation automatique (verrou dans la barre),
-clavier virtuel automatique, dock des favoris, gestes tactiles, pavé désactivé.
+Replier l'écran à 180° (ou le bouton **Tablette** des réglages rapides,
+`Alt+Shift+V`) active :
+
+- **dock** en bas de l'écran :
+  - lanceur, favoris (un point sous l'icône = appli ouverte ; la toucher
+    affiche sa fenêtre, puis la suivante) et autres applis ouvertes ;
+  - actions sur la fenêtre active : envoyer vers un espace, minimiser,
+    flottant, plein écran, fermer ✕ ;
+  - bouton du clavier virtuel ;
+- **clavier virtuel** automatique, disposé comme un vrai clavier : chiffres
+  et Échap en haut, Tab, Maj, puis Ctrl / Super / Alt à gauche de l'espace
+  et les flèches à droite. Ctrl, Super, Alt et Maj (à droite) restent
+  actives jusqu'au second appui : `Alt` puis `1` = espace 1, `Alt` puis `Q`
+  = fermer, `Ctrl` puis `C` = copier ;
+- **onglets** : une appli visible par espace, onglets agrandis pour le doigt
+  (dispositions d'origine restaurées en repassant en mode portable) ;
+- rotation automatique (verrou dans la barre), gestes tactiles, pavé désactivé.
+
+Dans la barre du haut, toucher à nouveau le son, le réseau, le Bluetooth ou
+l'horloge referme la fenêtre qu'ils ont ouverte. Le bouton **Clavier** des
+réglages rapides affiche le clavier virtuel même en mode portable.
 
 ## Fichiers
 
 - `config.d/` : configuration Sway découpée
 - `scripts/` : mode tablette, rotation, gestes, captures, inactivité, verrouillage…
-- `~/.config/{waybar,walker,swaync,swayosd,hypr,kanshi,kitty,nwg-dock,elephant}`
+- `~/.config/{waybar,walker,swaync,swayosd,hypr,kanshi,kitty,elephant}` (dock : `waybar/dock.jsonc`)
+- Clavier virtuel : `~/.local/share/squeekboard/keyboards/` (style : `~/.config/gtk-3.0/gtk.css`)
 - Fonds d'écran : `~/Images/Wallpapers` (`scripts/wallpaper.sh image.png` pour changer ; le dernier choisi est réappliqué à l'ouverture de session et sur chaque écran branché)

@@ -1,0 +1,144 @@
+# Disposition suisse romande (ch+fr) façon clavier physique, basée sur
+# squeekboard 1.43.1 (data/keyboards/ch+fr.yaml, Jordi Bossy).
+#
+#   Échap 1 2 3 4 5 6 7 8 9 0 ⌫
+#   Tab   q w e r t z u i o p è
+#         a s d f g h j k l é à ⏎
+#   ⇧     y x c v b n m , . -  Maj
+#   Ctrl Super Alt &123 [espace] Ââ 🌐 ← ↑ ↓ →
+#
+# ⇧ (à gauche) : majuscules. Maj (à droite), Ctrl, Super, Alt : touches de
+# modification pour les raccourcis — un appui l'active (surlignée), un
+# second appui la relâche. Ex. : Alt puis 1 = espace 1 ; Alt puis Q = fermer.
+---
+outlines:
+    default:     { width: 43.008, height: 38 }
+    action:      { width: 43.008, height: 38 }
+    special:     { width: 43.008, height: 38 }
+    special-2:   { width: 64.512, height: 38 }
+    change-view: { width: 53.760, height: 38 }
+    special-3:   { width: 32.256, height: 38 }
+    spaceline:   { width: 150.528, height: 38 }
+
+views:
+    base:
+        - "Esc 1 2 3 4 5 6 7 8 9 0 BackSpace"
+        - "Tab q w e r t z u i o p è"
+        - "a s d f g h j k l é à Return"
+        - "show_upper y x c v b n m , . - Shift"
+        - "Ctrl Super Alt show_numbers space show_eschars preferences Left Up Down Right"
+    upper:
+        - "Esc + \" * ç % & / ( ) = BackSpace"
+        - "Tab Q W E R T Z U I O P È"
+        - "A S D F G H J K L É À Return"
+        - "show_upper Y X C V B N M ; : _ Shift"
+        - "Ctrl Super Alt show_numbers space show_eschars preferences Left Up Down Right"
+    numbers:
+        - "Esc 1 2 3 4 5 6 7 8 9 0 BackSpace"
+        - "Tab @ # & * + - = ( ) _ /"
+        - "! ? ' \" : ; % < > [ ] Return"
+        - "show_symbols ~ \\ | { } ^ ` € $ £ Shift"
+        - "Ctrl Super Alt show_letters space show_eschars preferences Left Up Down Right"
+    symbols:
+        - "Esc 1 2 3 4 5 6 7 8 9 0 BackSpace"
+        - "Tab § ° µ · ¨ ´ © ® ¡ ¿ ¬"
+        - "« » “ ” „ ‘ ’ ÷ × ± √ Return"
+        - "show_numbers2 ¥ ¢ ¤ ¶ † ‰ … – — • Shift"
+        - "Ctrl Super Alt show_letters space show_eschars preferences Left Up Down Right"
+    eschars:
+        - "Esc 1 2 3 4 5 6 7 8 9 0 BackSpace"
+        - "Tab à â ç é è ê ë î ï ô û"
+        - "À Â Ç É È Ê Ë Î Ï Ô Û Return"
+        - "show_numbers2 ù ü ö ä ÿ æ œ Ù Æ Œ Shift"
+        - "Ctrl Super Alt show_letters space show_eschars preferences Left Up Down Right"
+
+buttons:
+    Esc:
+        outline: "action"
+        keysym: "Escape"
+        label: "Échap"
+    Tab:
+        outline: "special-2"
+        keysym: "Tab"
+        label: "Tab"
+    BackSpace:
+        outline: "special-2"
+        icon: "edit-clear-symbolic"
+        action: "erase"
+    Return:
+        outline: "special-2"
+        icon: "key-enter"
+        keysym: "Return"
+    show_upper:
+        action:
+            locking:
+                lock_view: "upper"
+                unlock_view: "base"
+        outline: "special-2"
+        icon: "key-shift"
+    Shift:
+        outline: "action"
+        modifier: "Shift"
+        label: "Maj"
+    Ctrl:
+        outline: "action"
+        modifier: "Control"
+        label: "Ctrl"
+    Super:
+        outline: "action"
+        modifier: "Mod4"
+        label: "Super"
+    Alt:
+        outline: "action"
+        modifier: "Alt"
+        label: "Alt"
+    show_numbers:
+        action:
+            set_view: "numbers"
+        outline: "change-view"
+        label: "&123"
+    show_numbers2:
+        action:
+            set_view: "numbers"
+        outline: "special-2"
+        label: "&123"
+    show_symbols:
+        action:
+            set_view: "symbols"
+        outline: "special-2"
+        label: "Plus"
+    show_letters:
+        action:
+            set_view: "base"
+        outline: "change-view"
+        label: "ABC"
+    show_eschars:
+        action:
+            locking:
+                lock_view: "eschars"
+                unlock_view: "base"
+        outline: "special"
+        label: "Ââ"
+    preferences:
+        action: "show_prefs"
+        outline: "special-3"
+        icon: "keyboard-mode-symbolic"
+    space:
+        outline: "spaceline"
+        text: " "
+    Left:
+        outline: "special-3"
+        keysym: "Left"
+        label: "←"
+    Up:
+        outline: "special-3"
+        keysym: "Up"
+        label: "↑"
+    Down:
+        outline: "special-3"
+        keysym: "Down"
+        label: "↓"
+    Right:
+        outline: "special-3"
+        keysym: "Right"
+        label: "→"

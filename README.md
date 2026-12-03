@@ -6,8 +6,10 @@ réutilise les applications et les réglages.
 
 - **Thème** : Catppuccin Mocha, accent Mauve ; effet « verre dépoli » (flou
   SwayFX, coins arrondis, ombres, animations à 200 ms).
-- **Mode tablette** automatique quand l'écran est replié : rotation auto,
-  clavier virtuel, dock, gestes tactiles depuis les bords.
+- **Mode tablette** automatique quand l'écran est replié, utilisable sans
+  clavier : dock tactile (favoris, applis ouvertes, fermer / envoyer la
+  fenêtre vers un espace…), clavier virtuel avec Ctrl / Super / Alt,
+  onglets agrandis, rotation auto, gestes tactiles depuis les bords.
 - **Applis GNOME** par défaut (Papers, Loupe, Nautilus, Calendar…).
 - **Zsh** : configuration globale (`/etc/zsh/zshrc`) avec prompt Nerd Font,
   autosuggestions, coloration syntaxique, eza et fastfetch.
@@ -54,8 +56,10 @@ réutilise les applications et les réglages.
 | Terminal | kitty (palette Catppuccin « vive ») | `~/.config/kitty/` |
 | Multiplexeur | tmux (truecolor, index à partir de 1, souris) | `~/.config/tmux/tmux.conf` |
 | Fond d'écran | awww (transitions animées, appliqué aussi aux écrans branchés en cours de session) | `sway/scripts/wallpaper.sh` |
-| Dock (mode tablette) | nwg-dock | `~/.config/nwg-dock/`, `~/.cache/nwg-dock-pinned` |
-| Clavier virtuel (mode tablette) | squeekboard | `~/.config/gtk-3.0/gtk.css` |
+| Dock (mode tablette) | 2e instance de Waybar | `~/.config/waybar/dock.jsonc`, `dock.css`, `scripts/dock-favorite.sh` |
+| Actions sur les fenêtres (dock) | script + menu Walker « Envoyer vers… » | `sway/scripts/window-action.sh`, `~/.config/elephant/menus/window.lua` |
+| Onglets tactiles (mode tablette) | script Sway | `sway/scripts/tablet-tabs.sh` |
+| Clavier virtuel (mode tablette) | squeekboard, disposition `ch+fr` façon clavier physique (Ctrl, Super, Alt, flèches) | `~/.local/share/squeekboard/keyboards/`, style : `~/.config/gtk-3.0/gtk.css` |
 | Gestes tactiles (mode tablette) | lisgd | `sway/scripts/touch-gestures.sh` |
 | Rotation automatique | iio-sensor-proxy | `sway/scripts/autorotate.sh` |
 | Captures d'écran | grim + slurp + satty | `sway/scripts/screenshot.sh` |
@@ -77,10 +81,11 @@ dotfiles/
 │   ├── .config/
 │   │   ├── sway/            # config, config.d/, scripts/, README.md (aide-mémoire)
 │   │   ├── waybar/  walker/  elephant/  swaync/  swayosd/  hypr/ (hyprlock)
-│   │   ├── kanshi/  kitty/  tmux/  nwg-dock/  gtk-3.0/  gtk-4.0/  environment.d/
+│   │   ├── kanshi/  kitty/  tmux/  gtk-3.0/  gtk-4.0/  environment.d/
 │   │   └── brave-origin-flags.conf  chatgpt-flags.conf  spotify-flags.conf
-│   ├── .local/share/applications/sway-mimeapps.list
-│   └── .cache/nwg-dock-pinned
+│   └── .local/share/
+│       ├── applications/sway-mimeapps.list
+│       └── squeekboard/keyboards/   # clavier virtuel ch+fr avec Ctrl/Super/Alt
 ├── system/                  # fichiers à copier dans / (root)
 │   ├── etc/
 │   │   ├── zsh/zshrc
@@ -320,6 +325,20 @@ Aide-mémoire complet : [`home/.config/sway/README.md`](home/.config/sway/README
   - 2 doigts depuis le bas = lanceur ;
   - 3 doigts vers le bas = fermer la fenêtre.
 
+**Mode tablette** (écran replié, ou bouton **Tablette** des réglages rapides) :
+
+- **Dock** : lanceur, favoris (un point sous l'icône = appli ouverte ; la
+  toucher affiche sa fenêtre, puis la suivante), autres applis ouvertes,
+  actions sur la fenêtre active (envoyer vers un espace, minimiser,
+  flottant, plein écran, fermer ✕) et bouton du clavier virtuel.
+- **Clavier virtuel** disposé comme un vrai clavier. Ctrl, Super, Alt et Maj
+  (à droite) restent actives jusqu'au second appui : `Alt` puis `1` =
+  espace 1, `Alt` puis `Q` = fermer, `Ctrl` puis `C` = copier.
+- **Onglets** : une appli visible par espace, onglets agrandis ; les
+  dispositions d'origine reviennent en mode portable.
+- Dans la barre du haut, toucher à nouveau le son, le réseau, le Bluetooth
+  ou l'horloge referme la fenêtre ouverte.
+
 Pour revenir à la touche Windows comme `$mod`, inverser les deux lignes
 `set $mod` dans `config.d/00-variables.conf`. **Sway n'accepte pas les
 commentaires en fin de ligne.**
@@ -335,6 +354,7 @@ Les valeurs propres à la machine de référence se trouvent ici :
 | Écran interne | `eDP-1`, 2880×1800 @ 120 Hz, échelle 1.666667 | `sway/config.d/00-variables.conf` (`$laptop`), `30-output.conf`, `kanshi/config`, `scripts/autorotate.sh`, `scripts/tablet-mode.sh` |
 | Écrans externes | profils LG TV, Lenovo L15 (portrait), tout autre écran | `kanshi/config` (modifiable avec kanshi-editor) |
 | Disposition clavier | `ch` / `fr` (suisse romand) | `sway/config.d/20-input.conf` |
+| Clavier virtuel | `ch+fr` | `~/.local/share/squeekboard/keyboards/ch+fr*.yaml` ; squeekboard choisit le fichier d'après `gsettings get org.gnome.desktop.input-sources sources` (`[('xkb', 'ch+fr')]`) |
 | Pavé tactile / souris | accél. plate, vitesses reprises de GNOME | `sway/config.d/20-input.conf` |
 | Écran tactile (gestes) | `Wacom HID 53B7 Finger` | `sway/scripts/touch-gestures.sh`, `system/etc/udev/rules.d/70-touchscreen-gestures.rules` |
 | Rétroéclairage | `intel_backlight` | `waybar/config.jsonc`, `swaync/config.json` |
@@ -343,7 +363,8 @@ Les valeurs propres à la machine de référence se trouvent ici :
 | Écran de connexion | `QT_SCALE_FACTOR=1.6667` | `system/etc/sddm.conf.d/hidpi.conf` |
 | Fond d'écran | défaut `~/Images/Wallpapers/spacewar.png`, dernier choix mémorisé dans `~/.local/state/wallpaper` | `sway/scripts/wallpaper.sh` |
 | Navigateur | `brave-origin` | `sway/config.d/00-variables.conf` (`$browser`) |
-| Favoris du dock | Kitty, Brave, Nautilus, Telegram, ChatGPT, Rnote, Spotify | `~/.cache/nwg-dock-pinned` |
+| Favoris du dock | Kitty, Brave, Nautilus, Telegram, ChatGPT, Rnote, Spotify | `waybar/dock.jsonc` (modules `custom/fav#…` et `ignore-list`), icônes dans `waybar/dock.css` |
+| Écran du dock | `eDP-1` | `waybar/dock.jsonc` (`output`) |
 
 Commandes utiles pour trouver les bons noms :
 

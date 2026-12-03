@@ -13,6 +13,7 @@ hide_action_hints = false
 "clipboard" = { input = "Historique du presse-papiers", list = "Presse-papiers vide" }
 "windows"   = { input = "Fenêtres ouvertes", list = "Aucune fenêtre" }
 "menus:power" = { input = "Alimentation", list = "" }
+"menus:window" = { input = "Envoyer la fenêtre vers…", list = "" }
 
 [providers]
 default = ["desktopapplications", "calc", "menus", "websearch"]

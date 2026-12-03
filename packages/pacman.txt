@@ -23,7 +23,6 @@ swayosd
 swayidle
 hyprlock
 kanshi
-nwg-dock
 squeekboard
 awww
 swaybg

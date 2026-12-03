@@ -27,6 +27,7 @@ sq_button.altline,
 sq_button.special,
 sq_button.special-2,
 sq_button.special-3,
+sq_button.action,
 sq_button.wide,
 sq_button.change-view,
 sq_button.change-view-2,
@@ -44,6 +45,7 @@ sq_button.altline:active,
 sq_button.special:active,
 sq_button.special-2:active,
 sq_button.special-3:active,
+sq_button.action:active,
 sq_button.wide:active,
 sq_button.change-view:active,
 sq_button.change-view-2:active,
@@ -59,13 +61,15 @@ sq_button.placeholder-2 {
 }
 
 sq_button.latched {
-    background: #cba6f7;
+    background: #b4befe;
     color: #11111b;
 }
 
+/* Touche de modification active (Ctrl, Alt, Super, Maj) ou vue verrouillée */
 sq_button.locked {
-    background: #b4befe;
+    background: #cba6f7;
     color: #11111b;
+    font-weight: bold;
 }
 
 #Return {
@@ -76,4 +80,14 @@ sq_button.locked {
 #Return:active {
     background: #b4befe;
     color: #11111b;
+}
+
+/* Libellés texte des touches spéciales plus petits que les lettres */
+sq_button.action {
+    font-size: 0.5em;
+}
+
+sq_button.special-2,
+sq_button.change-view {
+    font-size: 0.65em;
 }

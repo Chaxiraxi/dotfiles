@@ -84,7 +84,7 @@
                 "today": "<span color='#f38ba8'><b><u>{}</u></b></span>"
             }
         },
-        "on-click": "gtk-launch org.gnome.Calendar",
+        "on-click": "~/.config/waybar/scripts/toggle-app.sh org.gnome.Calendar gtk-launch org.gnome.Calendar",
         "actions": {
             "on-scroll-up": "shift_up",
             "on-scroll-down": "shift_down"
@@ -210,7 +210,7 @@
         "format-muted": "󰝟",
         "tooltip-format": "{node_name} : {volume} %",
         "format-icons": ["󰕿", "󰖀", "󰕾"],
-        "on-click": "pavucontrol",
+        "on-click": "~/.config/waybar/scripts/toggle-app.sh org.pulseaudio.pavucontrol pavucontrol",
         "on-click-right": "swayosd-client --output-volume mute-toggle",
         "on-scroll-up": "swayosd-client --output-volume raise",
         "on-scroll-down": "swayosd-client --output-volume lower"
@@ -225,7 +225,7 @@
         "tooltip-format-wifi": "{essid} ({signalStrength} %)\n{ipaddr}",
         "tooltip-format-ethernet": "{ifname}\n{ipaddr}",
         "tooltip-format-disconnected": "Déconnecté",
-        "on-click": "nm-connection-editor"
+        "on-click": "~/.config/waybar/scripts/toggle-app.sh nm-connection-editor nm-connection-editor"
     },
 
     "bluetooth": {
@@ -237,7 +237,7 @@
         "tooltip-format-connected": "{device_enumerate}",
         "tooltip-format-enumerate-connected": "{device_alias}",
         "tooltip-format-enumerate-connected-battery": "{device_alias}  {device_battery_percentage} %",
-        "on-click": "blueman-manager"
+        "on-click": "~/.config/waybar/scripts/toggle-app.sh blueman-manager blueman-manager"
     },
 
     "battery": {

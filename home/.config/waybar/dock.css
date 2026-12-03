@@ -1,0 +1,124 @@
+/* Dock du mode tablette — Catppuccin Mocha · Frosted Glass
+   Mêmes pilules que la barre du haut (style.css), en plus grand. */
+
+@define-color base     #1e1e2e;
+@define-color crust    #11111b;
+@define-color text     #cdd6f4;
+@define-color subtext0 #a6adc8;
+@define-color overlay0 #6c7086;
+@define-color mauve    #cba6f7;
+@define-color red      #f38ba8;
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Adwaita Sans";
+    font-size: 20px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: @text;
+}
+
+/* ── Pilules en verre dépoli (identiques à la barre du haut) ─── */
+#apps,
+#taskbar,
+#window,
+#custom-dock-keyboard {
+    background-color: alpha(@base, 0.62);
+    background-image: linear-gradient(to bottom, alpha(white, 0.07), alpha(white, 0.02));
+    border: 1px solid alpha(white, 0.10);
+    border-top-color: alpha(white, 0.20);
+    border-radius: 28px;
+    padding: 0 6px;
+}
+
+#taskbar.empty {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+/* ── Boutons : zones de toucher de 48 px, coins en pilule ─────── */
+#custom-dock-launcher,
+#custom-fav,
+#taskbar button,
+#custom-win-send,
+#custom-win-minimize,
+#custom-win-float,
+#custom-win-fullscreen,
+#custom-win-close,
+#custom-dock-keyboard {
+    min-width: 48px;
+    margin: 5px 1px;
+    border-radius: 22px;
+    background-color: transparent;
+    color: @text;
+    box-shadow: none;
+    transition: background-color 150ms ease, color 150ms ease;
+}
+
+#custom-dock-keyboard {
+    min-width: 52px;
+    padding: 0 4px;
+}
+
+#custom-dock-launcher {
+    color: @mauve;
+}
+
+#custom-dock-launcher:hover,
+#custom-fav:hover,
+#taskbar button:hover,
+#custom-win-send:hover,
+#custom-win-minimize:hover,
+#custom-win-float:hover,
+#custom-win-fullscreen:hover,
+#custom-dock-keyboard:hover {
+    background-color: alpha(white, 0.08);
+}
+
+#custom-win-close {
+    color: @red;
+}
+
+#custom-win-close:hover {
+    background-color: alpha(@red, 0.20);
+}
+
+/* Fenêtre active : même mauve que l'espace actif de la barre du haut */
+#taskbar button.active,
+#custom-fav.focused {
+    background-color: alpha(@mauve, 0.30);
+}
+
+/* ── Favoris : icône en fond, point sous l'icône si l'appli est ouverte */
+#custom-fav {
+    padding: 28px 0 0 0;
+    font-size: 15px;
+    font-weight: bold;
+    color: transparent;
+    background-repeat: no-repeat;
+    background-size: 30px 30px;
+    background-position: center 4px;
+}
+
+#custom-fav.running {
+    color: @mauve;
+}
+
+#custom-fav.kitty    { background-image: -gtk-icontheme("kitty"); }
+#custom-fav.brave    { background-image: -gtk-icontheme("brave-origin"); }
+#custom-fav.nautilus { background-image: -gtk-icontheme("org.gnome.Nautilus"); }
+#custom-fav.telegram { background-image: -gtk-icontheme("org.telegram.desktop"); }
+#custom-fav.chatgpt  { background-image: -gtk-icontheme("chatgpt"); }
+#custom-fav.rnote    { background-image: -gtk-icontheme("com.github.flxzt.rnote"); }
+#custom-fav.spotify  { background-image: -gtk-icontheme("spotify-client"); }
+
+/* Indicateur du dock : invisible */
+#custom-dock-watch {
+    padding: 0;
+    margin: 0;
+}

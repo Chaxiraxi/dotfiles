@@ -1,0 +1,162 @@
+// Dock du mode tablette — 2e instance de Waybar, lancée par
+// ~/.config/sway/scripts/tablet-mode.sh :
+//   waybar -c ~/.config/waybar/dock.jsonc -s ~/.config/waybar/dock.css
+// Pilules : lanceur + favoris · autres applis ouvertes · actions sur la
+// fenêtre active · clavier virtuel.
+{
+    // « name » sert aussi d'espace de noms : layer_effects "dock" (flou)
+    "name": "dock",
+    // « overlay » : toujours tout en bas (le clavier virtuel s'affiche
+    // au-dessus) et visible sur les fenêtres en plein écran
+    "layer": "overlay",
+    "position": "bottom",
+    "output": "eDP-1",
+    "height": 62,
+    "margin-bottom": 12,
+    "spacing": 8,
+    "exclusive": true,
+    "reload_style_on_change": true,
+
+    "modules-center": [
+        "group/apps",
+        "wlr/taskbar",
+        "group/window",
+        "custom/dock-keyboard"
+    ],
+
+    // ── Lanceur + favoris ─────────────────────────────────────────────
+    // Un favori ouvert affiche un point sous son icône ; le toucher affiche
+    // sa fenêtre (puis la suivante). Icônes : dock.css (-gtk-icontheme).
+    // Pour ajouter un favori : un module « custom/fav#nom » ici, son icône
+    // dans dock.css et son app_id dans « ignore-list » ci-dessous.
+    "group/apps": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/dock-launcher",
+            "custom/fav#kitty",
+            "custom/fav#brave",
+            "custom/fav#nautilus",
+            "custom/fav#telegram",
+            "custom/fav#chatgpt",
+            "custom/fav#rnote",
+            "custom/fav#spotify",
+            "custom/dock-watch"
+        ]
+    },
+
+    "custom/dock-launcher": {
+        "format": "\uf00a",
+        "tooltip": false,
+        "on-click": "walker"
+    },
+
+    "custom/fav#kitty": {
+        "exec": "~/.config/waybar/scripts/dock-favorite.sh status kitty",
+        "on-click": "~/.config/waybar/scripts/dock-favorite.sh click kitty",
+        "return-type": "json", "signal": 9, "tooltip": false
+    },
+    "custom/fav#brave": {
+        "exec": "~/.config/waybar/scripts/dock-favorite.sh status brave-origin",
+        "on-click": "~/.config/waybar/scripts/dock-favorite.sh click brave-origin",
+        "return-type": "json", "signal": 9, "tooltip": false
+    },
+    "custom/fav#nautilus": {
+        "exec": "~/.config/waybar/scripts/dock-favorite.sh status org.gnome.Nautilus",
+        "on-click": "~/.config/waybar/scripts/dock-favorite.sh click org.gnome.Nautilus",
+        "return-type": "json", "signal": 9, "tooltip": false
+    },
+    "custom/fav#telegram": {
+        "exec": "~/.config/waybar/scripts/dock-favorite.sh status org.telegram.desktop",
+        "on-click": "~/.config/waybar/scripts/dock-favorite.sh click org.telegram.desktop",
+        "return-type": "json", "signal": 9, "tooltip": false
+    },
+    "custom/fav#chatgpt": {
+        "exec": "~/.config/waybar/scripts/dock-favorite.sh status chatgpt",
+        "on-click": "~/.config/waybar/scripts/dock-favorite.sh click chatgpt",
+        "return-type": "json", "signal": 9, "tooltip": false
+    },
+    "custom/fav#rnote": {
+        "exec": "~/.config/waybar/scripts/dock-favorite.sh status com.github.flxzt.rnote",
+        "on-click": "~/.config/waybar/scripts/dock-favorite.sh click com.github.flxzt.rnote",
+        "return-type": "json", "signal": 9, "tooltip": false
+    },
+    "custom/fav#spotify": {
+        "exec": "~/.config/waybar/scripts/dock-favorite.sh status spotify",
+        "on-click": "~/.config/waybar/scripts/dock-favorite.sh click spotify",
+        "return-type": "json", "signal": 9, "tooltip": false
+    },
+
+    // Invisible : rafraîchit les favoris à chaque changement de fenêtre
+    "custom/dock-watch": {
+        "exec": "~/.config/waybar/scripts/dock-favorite.sh watch",
+        "tooltip": false
+    },
+
+    // ── Autres applis ouvertes (les favoris en sont exclus) ───────────
+    // Toucher = afficher la fenêtre, même sur un autre espace (activé par
+    // tablet-mode.sh). Plusieurs fenêtres d'une appli = une seule icône.
+    "wlr/taskbar": {
+        "all-outputs": true,
+        "format": "{icon}",
+        "icon-size": 34,
+        "icon-theme": "Papirus-Dark",
+        "tooltip-format": "{title}",
+        "on-click": "activate",
+        "on-click-middle": "close",
+        "squash-list": ["*"],
+        "ignore-list": [
+            "kitty",
+            "brave-origin",
+            "org.gnome.Nautilus",
+            "org.telegram.desktop", "TelegramDesktop",
+            "chatgpt", "Chatgpt", "ChatGPT",
+            "com.github.flxzt.rnote",
+            "spotify", "Spotify"
+        ]
+    },
+
+    // ── Actions sur la fenêtre active ──────────────────────────────────
+    "group/window": {
+        "orientation": "horizontal",
+        "modules": [
+            "custom/win-send",
+            "custom/win-minimize",
+            "custom/win-float",
+            "custom/win-fullscreen",
+            "custom/win-close"
+        ]
+    },
+
+    "custom/win-send": {
+        "format": "\uf064",
+        "tooltip": false,
+        "on-click": "~/.config/sway/scripts/window-action.sh menu"
+    },
+    "custom/win-minimize": {
+        "format": "\uf2d1",
+        "tooltip": false,
+        "on-click": "~/.config/sway/scripts/window-action.sh minimize"
+    },
+    "custom/win-float": {
+        "format": "\uf2d2",
+        "tooltip": false,
+        "on-click": "~/.config/sway/scripts/window-action.sh float"
+    },
+    "custom/win-fullscreen": {
+        "format": "\uf065",
+        "tooltip": false,
+        "on-click": "~/.config/sway/scripts/window-action.sh fullscreen"
+    },
+    "custom/win-close": {
+        "format": "\uf00d",
+        "tooltip": false,
+        "on-click": "~/.config/sway/scripts/window-action.sh close"
+    },
+
+    // ── Clavier virtuel (afficher / masquer) ───────────────────────────
+    "custom/dock-keyboard": {
+        "format": "\uf11c",
+        "tooltip": false,
+        "on-click": "~/.config/sway/scripts/osk.sh toggle"
+    }
+}
