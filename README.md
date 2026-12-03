@@ -47,7 +47,7 @@ réutilise les applications et les réglages.
 | Compositeur | [SwayFX](https://github.com/wlrfx/swayfx) (Sway + flou, ombres, animations) | `~/.config/sway/` |
 | Barre | Waybar | `~/.config/waybar/` |
 | Lanceur, Alt+Tab, presse-papiers, menu d'alimentation | Walker + Elephant | `~/.config/walker/`, `~/.config/elephant/` |
-| Notifications et réglages rapides | SwayNC | `~/.config/swaync/` |
+| Notifications et réglages rapides | SwayNC (clic sur une notification = afficher l'appli qui l'a envoyée) | `~/.config/swaync/`, `sway/scripts/focus-notification.sh` |
 | OSD volume / luminosité | SwayOSD | `~/.config/swayosd/` |
 | Écran de connexion | SDDM + thème [sddm-astronaut](https://github.com/Keyitdev/sddm-astronaut-theme) « Hyprland Kath » | `/etc/sddm.conf.d/` |
 | Verrouillage | hyprlock + swayidle (verre dépoli, reconnaissance faciale Irlume) | `~/.config/hypr/hyprlock.conf`, `sway/scripts/{idle,lock}.sh` |

@@ -44,6 +44,12 @@ Aide-mémoire. Choisir la session **Sway** dans le gestionnaire de connexion.
   - 2 doigts depuis le bas = lanceur ;
   - 3 doigts vers le bas = fermer la fenêtre.
 
+## Notifications
+
+Cliquer (ou toucher) une notification affiche l'espace et la fenêtre de
+l'appli qui l'a envoyée, même minimisée (`scripts/focus-notification.sh`,
+lancé par SwayNC).
+
 ## Écran externe
 
 Une icône apparaît dans la barre quand un écran externe est branché :

@@ -121,5 +121,11 @@
         }
       ]
     }
+  },
+  "scripts": {
+    "focus-app": {
+      "exec": "$HOME/.config/sway/scripts/focus-notification.sh",
+      "run-on": "action"
+    }
   }
 }
